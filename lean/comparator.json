@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HasseWeilHolomorphy.lemma_2_3_fejer_extension",
+    "HasseWeilHolomorphy.proposition_2_4_abel_laplace",
+    "HasseWeilHolomorphy.theorem_2_5a_quotient_entire_grh",
+    "HasseWeilHolomorphy.theorem_2_5b_completed_poles_grh",
+    "HasseWeilHolomorphy.lemma_2_6_bv_strips",
+    "HasseWeilHolomorphy.section_3_2_local_factors_unit",
+    "HasseWeilHolomorphy.lemma_3_2_artin_hecke",
+    "HasseWeilHolomorphy.section_3_3_cm_multiplicity",
+    "HasseWeilHolomorphy.section_3_3_isogenous_clebsch_gordan",
+    "HasseWeilHolomorphy.theorem_3_1_elliptic",
+    "HasseWeilHolomorphy.lemma_4_1_angular_cm_realization",
+    "HasseWeilHolomorphy.theorem_4_2_unitary_twists",
+    "HasseWeilHolomorphy.section_4_3_irreducible_artin_invariants_zero",
+    "HasseWeilHolomorphy.theorem_4_3_strong_artin"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,4 @@
+.lake/
+lean/.lake/
+*.log
+__pycache__/

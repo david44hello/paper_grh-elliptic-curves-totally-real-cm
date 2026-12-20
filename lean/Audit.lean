@@ -1,0 +1,19 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0. See LICENSE.
+module
+
+public import HasseWeilHolomorphy
+
+#print axioms HasseWeilHolomorphy.lemma_2_3_fejer_extension
+#print axioms HasseWeilHolomorphy.proposition_2_4_abel_laplace
+#print axioms HasseWeilHolomorphy.theorem_2_5a_quotient_entire_grh
+#print axioms HasseWeilHolomorphy.theorem_2_5b_completed_poles_grh
+#print axioms HasseWeilHolomorphy.lemma_2_6_bv_strips
+#print axioms HasseWeilHolomorphy.section_3_2_local_factors_unit
+#print axioms HasseWeilHolomorphy.lemma_3_2_artin_hecke
+#print axioms HasseWeilHolomorphy.section_3_3_cm_multiplicity
+#print axioms HasseWeilHolomorphy.section_3_3_isogenous_clebsch_gordan
+#print axioms HasseWeilHolomorphy.theorem_3_1_elliptic
+#print axioms HasseWeilHolomorphy.lemma_4_1_angular_cm_realization
+#print axioms HasseWeilHolomorphy.theorem_4_2_unitary_twists
+#print axioms HasseWeilHolomorphy.section_4_3_irreducible_artin_invariants_zero
+#print axioms HasseWeilHolomorphy.theorem_4_3_strong_artin

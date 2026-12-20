@@ -17,7 +17,7 @@ REPORT = re.compile(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depe
 def targets():
     with (ROOT / "CLAIM_MAP.tsv").open(encoding="utf-8", newline="") as source:
         names = [row["lean_declaration"] for row in csv.DictReader(source, delimiter="\t")]
-    config = json.loads((ROOT / "comparator.json").read_text())
+    config = json.loads((ROOT / "comparator_full.json").read_text())
     if len(names) != 14 or len(set(names)) != len(names) or names != config["theorem_names"]:
         sys.exit("Check the ordered list of 14 distinct targets.")
     if set(config["permitted_axioms"]) != STANDARD:

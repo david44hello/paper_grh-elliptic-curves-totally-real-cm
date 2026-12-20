@@ -15,7 +15,8 @@ This guide explains what is proved in this Lean 4 library, what cited analytic a
   - `VerticalStrip.lean` (`Lemma 2.6`, `Lemma 3.2`),
   - `EllipticAndArtin.lean` (`Section 3.3` CM & isogenous, `Theorem 3.1`, `Lemma 4.1`, `Theorem 4.2`, `Section 4.3`, `Theorem 4.3`).
 - `Supporting.lean` — abstract type-level consistency models (`all_structures_nonvacuous`, 21 public declarations) for all 12 input structures and all five elliptic branches, using `PUnit`, constant twisted functions, `Λ_D(u) = (u(1 - u))⁻¹`, and genuine irreducible `GL₂(ℂ)` and `GL₃(ℂ)` actions. These establish interface consistency and are not arithmetic realizations of elliptic curves, Hecke characters, Artin representations, or automorphic forms.
-- `Challenge.lean`, `Solution.lean`, `comparator.json` — statement-comparison inputs for `lake comparator`.
+- `RegistryChallenge.lean`, `RegistrySolution.lean`, `comparator.json`, `formalization.yaml` — standalone Mathlib-only two-target Palomar comparison for Theorem 2.5(a) and (b) (`RegistryChallenge.lean` holds two intentional `sorry` placeholders; `RegistrySolution.lean` privately imports `HasseWeilHolomorphy` with zero `sorry`).
+- `Challenge.lean`, `Solution.lean`, `comparator_full.json` — full 14-target library statement-comparison inputs for `lake comparator --config=comparator_full.json` (checked by `./scripts/check.sh`).
 - `PrintAxioms.lean`, `Audit.lean`, `AUDIT.md`, `AUDIT_NOTES.md`, `CLAIM_MAP.tsv` — axiom-purity probes and claim mapping.
 
 ## 2. What is proved and what enters as explicit hypotheses
@@ -49,6 +50,8 @@ Checked on Lean `v4.35.0` (Mathlib `v4.35.0`) by distinct, separately recorded c
 1. **Clean build and axiom audit:** `./scripts/check.sh` from an empty build directory passed, verifying frozen statement digests, scanning for disallowed constructs, typechecking `Supporting.lean`, and confirming that all 14 comparison targets depend only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), matching `AUDIT.md` row by row. A separate axiom probe independently confirmed that all 21 public declarations in `Supporting.lean` depend only on those same three standard axioms.
 2. **Separate native compiled-module replay:** Both native executables (`leanchecker` and `leanchecker-paranoid`) independently replayed all 10 compiled library modules.
 3. **Whole-library declaration export:** The all-module export contains 55,386 declaration records (all 797 distinct safe library declarations present). All seven whole-library export checker runs (`leanchecker-paranoid --from-export`, `lean4lean`, bundled `nanoda_bin`, `con-leche`, `con-ron`, `leanchecker --from-export`, and standalone `nanoda 0.4.32`) accepted the export; standalone `nanoda 0.4.32` checked 57,491 expanded entries with zero type errors (one display-only `Unable to print axioms` diagnostic).
-4. **Exported target comparison (`lake comparator`, 14 targets):** Standard mode, `--paranoid` mode, and a separate target comparison configured with standalone `nanoda 0.4.32` (`external_kernels.nanoda`, distinct from the bundled NanoDa run inside `--paranoid`), plus a negative-control mutation check.
+4. **Exported target comparisons (`lake comparator`):**
+   - **Standalone two-target registry comparison (`comparator.json`, Theorem 2.5(a) and (b)):** compares Mathlib-only `RegistryChallenge` against `RegistrySolution` via `lake comparator --config=comparator.json` (`enable_nanoda: true`).
+   - **Full 14-target library comparison (`comparator_full.json`, Sections 2–4):** Standard mode, `--paranoid` mode, and a separate target comparison configured with standalone `nanoda 0.4.32` (`external_kernels.nanoda`, distinct from the bundled NanoDa run inside `--paranoid`), plus a negative-control mutation check.
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0. See LICENSE.

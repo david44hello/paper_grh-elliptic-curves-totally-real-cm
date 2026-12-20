@@ -8,16 +8,28 @@ See [WHAT_TO_READ.md](WHAT_TO_READ.md) for a guided map of the statements, expli
 
 ## How to verify
 
-Install [elan](https://github.com/leanprover/elan) and run from this `lean/` directory:
+Install [elan](https://github.com/leanprover/elan) and run from this `lean/` directory. This folder provides two distinct Comparator targets:
 
-```bash
-./scripts/check.sh
-```
+1. **Standalone two-target registry comparison (Theorem 2.5(a) and (b), Mathlib-only Challenge, default `comparator.json`):**
 
-The command verifies frozen statement checksums, scans for disallowed constructs, builds the full library together with `Challenge` and `Solution`, typechecks the abstract consistency models in `Supporting.lean`, and checks all 14 theorem axiom reports, ending with:
+   ```bash
+   lake build RegistryChallenge RegistrySolution
+   lake comparator --config=comparator.json
+   ```
 
-```text
-Checked 14 comparison targets against the three permitted axioms.
-```
+   `RegistryChallenge.lean` imports Mathlib only and contains two intentional `sorry` placeholders checked by Comparator against `RegistrySolution.lean` (which privately imports `HasseWeilHolomorphy` and has zero `sorry`). Metadata for this two-target comparison lives in `formalization.yaml`.
+
+2. **Full 14-target library check and comparison (Sections 2–4, `comparator_full.json`):**
+
+   ```bash
+   ./scripts/check.sh
+   lake comparator --config=comparator_full.json
+   ```
+
+   `./scripts/check.sh` verifies frozen statement checksums, scans for disallowed constructs, builds the full library together with `Challenge` and `Solution`, typechecks the abstract consistency models in `Supporting.lean`, and checks all 14 theorem axiom reports against `comparator_full.json`, ending with:
+
+   ```text
+   Checked 14 comparison targets against the three permitted axioms.
+   ```
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0. See LICENSE.

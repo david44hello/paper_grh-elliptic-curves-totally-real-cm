@@ -1,0 +1,246 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Excluding critical-line poles from one-sided Fejér estimates"
+  description: >-
+    Formalizes in Lean 4 the conditional analytic implication of Theorem 2.5(a)
+    and Theorem 2.5(b) from D. Goel, "Grand Riemann Hypothesis Proven for
+    Elliptic Curves over Totally Real and CM Fields" (v2, Zenodo 25454102,
+    Section 2, lines 228-252). Given a meromorphic pair (Λ, Λ_tilde) satisfying
+    an Euler-product factorization (H1) and completed functional equation (H2)
+    with entire nonvanishing multiplier ε, real shift t₀, common natural
+    exponent e, incomplete local factors analytic and nonvanishing on
+    Re u >= 1/2 (and Re u > 0 for Φ_{D,S}; printed global meromorphy of Φ_S
+    and Φ_S_tilde is not required by the proof), a finite omitted-place list
+    with residue norms >= 2 and unitary eigenvalues (with inverse eigenvalues
+    and opposite shift -i t₀ on the dual side), a completed Dedekind-type zeta
+    factor Λ_D assumed to satisfy reflection, simple poles at 0 and 1, and
+    off-line nonvanishing away from {0, 1}, and two-sided prime-power analytic
+    inputs (exponential series on Re u > 1, holomorphy and nonvanishing on
+    Re u > 1/2, prime-power cancellation bound, and one-sided Fejér prime-sum
+    inequality for cutoffs X >= 1), the proofs establish: (a) the quotient
+    H(u) = Λ(u) / Λ_D(u + i t₀)^e extends to an entire function agreeing with
+    the quotient outside a discrete exceptional set and nonvanishing for
+    Re u != 1/2; and (b) Λ(u) agrees outside a discrete exceptional set with a
+    representative Λ_reg analytic on ℂ \ {-i t₀, 1 - i t₀}, entire when e = 0,
+    and nonvanishing for Re u != 1/2 away from {-i t₀, 1 - i t₀}, while Λ has
+    meromorphic order -e at both shifted endpoints -i t₀ and 1 - i t₀.
+    Proposition 2.4's uniform upper bound on Re(-F'/F(1/2 + ε + iα)) for ε > 0
+    to the right of the critical line (an upper bound on the real part of the
+    negative logarithmic derivative approaching the line from the right, not an
+    absolute bound on the line) is derived inside the solution from the
+    one-sided Fejér inequality for X >= 1 via small-cutoff extension
+    (Lemma 2.3(iii)), summation by parts, Laplace integration, and analytic
+    continuation, rather than assumed as an input.
+    This comparison certifies only the abstract conditional analytic
+    implication: it does not construct arithmetic realizations from elliptic
+    curves, Galois representations, or automorphic forms, does not prove the
+    cited Chen (2026), OpenAI-ERH (2026), or Liu (2026) analytic inputs, and
+    makes no unconditional elliptic-curve or Strong Artin claim. Other modules
+    in the repository covering Sections 3-4 are outside this comparison.
+  authors:
+    - "Dave Goel"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Dave Goel"
+
+classification:
+  arxiv: ["math.NT", "math.CV"]
+  msc2020: ["11M41", "11M26", "11R42", "30D30", "44A10"]
+
+sources:
+  - title: "Grand Riemann Hypothesis Proven for Elliptic Curves over Totally Real and CM Fields"
+    authors:
+      - "Dave Goel"
+    id: "10.5281/zenodo.25453394"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25454102"
+    relationship: "formalizes"
+    note: >-
+      Formalizes the conditional analytic implication of Theorem 2.5(a)-(b)
+      (Section 2, lines 228-252 of the v2 manuscript, December 20, 2026),
+      deriving internally the supporting small-cutoff Fejér extension in
+      Lemma 2.3(iii) (lines 124-148; the arithmetic realization and trace
+      identity of Lemma 2.3(i)-(ii) are outside this comparison) and the
+      Abel-Laplace upper bound on Re(-F'/F(1/2 + ε + iα)) for ε > 0
+      (Proposition 2.4, lines 154-159) from the explicit two-sided analytic
+      inputs. Arithmetic constructions and
+      Sections 3-4 (Theorem 3.1, Lemma 4.1, Theorems 4.2-4.3) are outside this
+      comparison.
+    author_endorsement: "participated"
+  - title: "Joint Sato--Tate for elliptic curves over arbitrary number fields"
+    authors:
+      - "W. Chen"
+    id: "https://hexagonmath.org/pdf/2612.04779v1"
+    type: "paper"
+    location: "Theorem 12.1 and eqs. (12.1), (12.3), (12.6), (13.2)-(13.5), December 20, 2026"
+    relationship: "other"
+    note: >-
+      Explicit hypothesis source (not proved here): cited in the paper for the
+      prime-power exponential series, open right half-plane nonvanishing,
+      prime-power cancellation bound, and one-sided Fejér inequality for X >= 1
+      that motivate the explicit ChenAnalyticInput hypotheses on both sides of
+      the functional equation.
+    author_endorsement: "not-contacted"
+  - title: "The extended Riemann hypothesis for Dedekind zeta functions"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf"
+    type: "paper"
+    location: "Theorem 1.1, December 11, 2026"
+    relationship: "other"
+    note: >-
+      Explicit hypothesis source (not proved here): cited in the paper for the
+      result that all zeros of the Dedekind zeta function in the open critical
+      strip 0 < Re u < 1 lie on the critical line Re u = 1/2. Combined with
+      Liu (2026) and reflection, this motivates the off-line nonvanishing
+      hypothesis on Λ_D away from {0, 1} in DedekindZetaData.
+    author_endorsement: "not-contacted"
+  - title: "On a complete written proof of Artin's holomorphy conjecture and the extended Riemann hypothesis"
+    authors:
+      - "B. Liu"
+    id: "https://hexagonmath.org/pdf/2612.04370v1"
+    type: "paper"
+    location: "eq. (4.1) and Proposition 3.1, p. 16, December 19, 2026"
+    relationship: "other"
+    note: >-
+      Explicit hypothesis source (not proved here): cited in the paper via
+      eq. (4.1) (with Proposition 3.1 as a reduction) for nonvanishing of
+      (s - 1) ζ(s) on Re s > 1/2 including its removable value at s = 1;
+      reflection Λ_D(1 - u) = Λ_D(u) supplies the opposite half-plane
+      Re u < 1/2, motivating the completed-factor off-line nonvanishing
+      hypothesis in DedekindZetaData excluding the simple poles at 0 and 1.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes the conditional analytic deduction of Theorem 2.5(a) and (b)
+    alone, with the small-cutoff Fejér extension in Lemma 2.3(iii) and
+    Proposition 2.4 (uniform upper bound on Re(-F'/F(1/2 + ε + iα)) for ε > 0
+    to the right of the critical line, not an absolute bound on the line)
+    proved inside the solution from the stated ChenAnalyticInput hypotheses for
+    cutoffs X >= 1.
+    The standalone RegistryChallenge imports Mathlib only and defines three
+    self-contained analytic data structures (ChenAnalyticInput,
+    DedekindZetaData, PoleExclusionData) without assuming the
+    logarithmic-derivative estimate or an entire quotient; its two sorry
+    placeholders are intentional Challenge holes checked by Comparator against
+    RegistrySolution (which, together with the HasseWeilHolomorphy proof
+    library, contains zero sorry). Does not construct arithmetic realizations of
+    elliptic curves, Galois representations, or automorphic forms, does not
+    prove the cited Chen, OpenAI-ERH, or Liu results, and makes no
+    unconditional elliptic-curve or Strong Artin claim. Additional library
+    modules in HasseWeilHolomorphy covering Sections 3-4, the full 14-target
+    comparison (comparator_full.json), and consistency models in Supporting.lean
+    are retained in the repository outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Google Gemini"
+        - "OpenAI Codex"
+      framework: "Lean 4 / Lake / Mathlib v4.35.0"
+      tool_setup: >-
+        Under Dave Goel's supervision: (1) the underlying HasseWeilHolomorphy
+        proof library was authored by Google Gemini sessions, independently
+        cold-built and verified by an OpenAI Codex verifier session (native
+        leanchecker and leanchecker-paranoid replays, seven whole-library export
+        checker runs including standalone NanoDa 0.4.32, and three lake
+        comparator modes plus negative control), and independently audited for
+        statement and scope fidelity by a separate independent Google Gemini
+        reader session;
+        (2) the standalone Mathlib-only RegistryChallenge, RegistrySolution,
+        comparator.json, and formalization.yaml packaging was authored by a
+        fresh independent Google Gemini session with no prior involvement on
+        the project, and audited for mathematical signatures, scope, and
+        packaging compliance by separate independent OpenAI Codex sessions
+        (packaging operator, independent verifier, and separate scope reader).
+      prompting_notes: >-
+        Iterative statement-lock signature audit, Lean 4 proof and standalone
+        Challenge authoring, and independent verification against pinned
+        Mathlib v4.35.0.
+  notes: >-
+    Dave Goel supervised the project and assumes responsibility for the
+    formalization. All code authoring and independent review sessions were
+    separated by role as detailed in automation.methods[0].tool_setup.
+
+fidelity:
+  divergences: >-
+    (1) Global meromorphy of Φ_S and Φ_S_tilde on ℂ (stated in Theorem 2.5(H1)
+    of the manuscript) is omitted from PoleExclusionData because the Lean proof
+    uses only that Φ_S and Φ_S_tilde are analytic and nonvanishing on the closed
+    half-plane Re u >= 1/2 (and Φ_{D,S} on Re u > 0). (2) All external analytic
+    inputs (Chen 2026, OpenAI-ERH, Liu 2026) and completed/incomplete L-function
+    data are quantified over explicitly in ChenAnalyticInput, DedekindZetaData,
+    and PoleExclusionData rather than constructed from arithmetic
+    representations. (3) Both Theorem 2.5(a) and Theorem 2.5(b) state equality
+    of the entire/regularized representative H or Λ_reg with the meromorphic
+    expression outside a discrete exceptional set (Filter.codiscrete ℂ), and
+    off-line nonvanishing of Λ_reg explicitly excludes the shifted endpoints
+    -i t₀ and 1 - i t₀, while meromorphicOrderAt -e is stated for the original
+    function Λ. (4) In the proof of Proposition 2.4
+    (HasseWeilHolomorphy/Proofs/AbelLaplace.lean), polynomial growth of the
+    exponential partial sum is proved by exact finite summation by parts on
+    Finset.Icc 2 ⌊e^X⌋ and the mean-value theorem on [n, n + 1] rather than
+    Riemann-Stieltjes integration by parts; in Theorem 2.5
+    (HasseWeilHolomorphy/Proofs/PoleExclusion.lean), the entire quotient H is
+    constructed via Mathlib's toMeromorphicNFOn and a clopen connectedness proof
+    of the meromorphic identity theorem.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "OpenAI Codex"
+  notes: >-
+    Completed prior to this commit: (1) the underlying HasseWeilHolomorphy
+    library passed independent OpenAI Codex cold-build verification (native
+    leanchecker/leanchecker-paranoid, seven whole-library export checker runs
+    including standalone NanoDa 0.4.32, and standard/paranoid/standalone-NanoDa
+    lake comparator runs plus negative control) and a separate independent
+    Google Gemini final statement reading; (2) separate independent OpenAI
+    Codex sessions
+    (independent verifier, packaging operator, and independent scope reader)
+    completed scope selection and line-by-line signature audit of
+    RegistryChallenge.lean and RegistrySolution.lean against the underlying
+    signed declarations; (3) the packaging author verified standalone
+    Mathlib-only compilation of RegistryChallenge.lean, lake comparator
+    acceptance against RegistrySolution.lean, and #print axioms purity on
+    [propext, Classical.choice, Quot.sound]. Independent cold-build verification
+    and separate final reading of this exact packaged commit are performed
+    separately after the commit is frozen and are not claimed complete inside
+    this file. No external human peer review is claimed.
+
+alignment:
+  namespace: "HasseWeilHolomorphy.Registry"
+  statements:
+    - source: "Theorem 2.5(a) (v2 manuscript, Section 2, lines 228-252)"
+      lean: "HasseWeilHolomorphy.Registry.theorem_2_5a_quotient_entire_grh"
+      module: "RegistryChallenge"
+      status: "proved"
+      note: >-
+        Conditional analytic implication: given PoleExclusionData (including
+        two-sided ChenAnalyticInput from cutoff X >= 1 and DedekindZetaData),
+        constructs an entire function H agreeing with Λ(u) / Λ_D(u + i t₀)^e
+        off a discrete set and nonvanishing for Re u != 1/2. Derives
+        Proposition 2.4's uniform upper bound on Re(-F'/F(1/2 + ε + iα)) for
+        ε > 0 to the right of the critical line inside the proof.
+    - source: "Theorem 2.5(b) (v2 manuscript, Section 2, lines 228-252)"
+      lean: "HasseWeilHolomorphy.Registry.theorem_2_5b_completed_poles_grh"
+      module: "RegistryChallenge"
+      status: "proved"
+      note: >-
+        Conditional analytic implication: constructs Λ_reg agreeing with Λ off
+        a discrete set, analytic on ℂ \ {-i t₀, 1 - i t₀}, entire when e = 0,
+        and nonvanishing for Re u != 1/2 away from {-i t₀, 1 - i t₀}, with
+        meromorphicOrderAt Λ equal to -e at both -i t₀ and 1 - i t₀.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib (v4.35.0). Uses explicit analytic hypotheses
+  motivated by W. Chen (2026), OpenAI-ERH (2026), and B. Liu (2026).

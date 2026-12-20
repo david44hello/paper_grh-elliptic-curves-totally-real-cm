@@ -1,11 +1,11 @@
 # Grand Riemann Hypothesis Proven for Elliptic Curves over Totally Real and CM Fields
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (December 20, 2026 UTC)  
-**Preprint:** [Zenodo (`v1`): 10.5281/zenodo.25453395](https://doi.org/10.5281/zenodo.25453395) · [Latest version (Zenodo): 10.5281/zenodo.25453394](https://doi.org/10.5281/zenodo.25453394)  
-**GitHub release tag:** [`v1`](https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v1) · **Cryptographic timestamp proofs:** [timestamps/](https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/main/timestamps)
+**Version:** `v2` (December 20, 2026 UTC; exact UTC chronology added, mathematics unchanged from `v1`)  
+**Preprint:** [Zenodo (`v2`): 10.5281/zenodo.25454102](https://doi.org/10.5281/zenodo.25454102) · [Zenodo (`v1`): 10.5281/zenodo.25453395](https://doi.org/10.5281/zenodo.25453395) · [Latest version (Zenodo): 10.5281/zenodo.25453394](https://doi.org/10.5281/zenodo.25453394)  
+**GitHub release tag:** [`v2`](https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v2) · **Cryptographic timestamp proofs:** [timestamps/](https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/main/timestamps)
 
-[Read the v1 paper](paper/grh_elliptic_curves_totally_real_cm_v1.pdf) · [v1 LaTeX source](paper/grh_elliptic_curves_totally_real_cm_v1.tex)
+[Read the v2 paper](paper/grh_elliptic_curves_totally_real_cm_v2.pdf) · [v2 LaTeX source](paper/grh_elliptic_curves_totally_real_cm_v2.tex)
 
 ## Overview
 
@@ -15,10 +15,11 @@ Second, for every imaginary quadratic field `K`, we realize every unitary Hecke 
 
 ## Repository Contents
 
-- `paper/grh_elliptic_curves_totally_real_cm_v1.pdf` — Preprint PDF (`v1`, 16 pages, US Letter; MD5 `15cf6abad2c50c1092815ec7a4ee7ab2`)
-- `paper/grh_elliptic_curves_totally_real_cm_v1.tex` — Complete standalone LaTeX source (`amsart`; MD5 `41ef279c6b8cd6513c545e0d4859fd61`)
+- `paper/grh_elliptic_curves_totally_real_cm_v2.pdf` — Preprint PDF (`v2`, 16 pages, US Letter; MD5 `820eb10b087bc3d0f204a73d6ac5afeb`)
+- `paper/grh_elliptic_curves_totally_real_cm_v2.tex` — Complete standalone LaTeX source (`amsart`; MD5 `3ab5b36c36a087fc892447b8d23d67c9`)
+- `timestamps/` — Cryptographic timestamp proof bundles (RFC 3161 + OpenTimestamps)
 - `CITATION.cff` — Citation metadata
-- `SHA256SUMS` — SHA-256 checksums for all tracked repository files
+- `SHA256SUMS` — SHA-256 checksums for the `v2` release files
 
 ## Rights
 

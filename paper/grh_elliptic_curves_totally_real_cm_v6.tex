@@ -1,0 +1,727 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,graphicx,microtype,tabularx,xurl}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\raggedbottom
+\dimen\footins=9.2in
+\skip\footins=4pt plus 2pt minus 1pt
+
+\hypersetup{
+  pdftitle={Grand Riemann Hypothesis Proven for Elliptic Curves over Totally Real and CM Fields},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openquestion}[theorem]{Open Question}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{2em}
+
+\title[Grand Riemann Hypothesis for Elliptic Curves]{Grand Riemann Hypothesis Proven for Elliptic Curves over Totally Real and CM Fields}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G40; Secondary 11F66, 11R42, 11F80}
+\keywords{Hasse--Weil $L$-functions, Grand Riemann Hypothesis, elliptic curves, symmetric power $L$-functions, strong Artin conjecture, converse theorems}
+
+\urlstyle{same}
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25453395}{December 20, 2026, 13:50 UTC}\footnotemark[1]
+\end{center}
+\vspace{0.4\baselineskip}
+
+\begin{abstract}
+Over number fields other than $\mathbb{Q}$, Hasse--Weil holomorphy and the Grand Riemann Hypothesis for elliptic curves and their symmetric powers have remained open. We prove both conjectures for every elliptic curve, symmetric power, and admissible multi-curve tensor product over a totally real or complex-multiplication (CM) field, and over cyclic-tower and mixed-signature fields (with non-CM curves base-changed from a totally real or CM subfield) with finite Artin twists. We also cover all CM curves, arbitrary CM products over any number field, and isogenous or mixed pairs, where we fix exact endpoint pole orders from Galois invariants. Over every imaginary quadratic field, we realize all unitary Hecke characters through CM elliptic lines and prove holomorphy away from shifted poles, vertical-strip bounds, and the Grand Riemann Hypothesis for all unitary Hecke twists of Artin representations and elliptic symmetric powers. From the $\mathrm{GL}_2$ and $\mathrm{GL}_3$ converse theorems, we prove the strong Artin conjecture in dimensions two and three over every imaginary quadratic field.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (UTC; \href{https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/main/timestamps}{timestamp proofs} on GitHub):\begin{itemize}[leftmargin=0.95em,nosep,after=\vspace{-0.3\baselineskip}]\raggedright\item \textbf{2026-12-20, 13:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25453395}{doi:10.5281/zenodo.25453395} (latest \href{https://doi.org/10.5281/zenodo.25453394}{25453394}) $\cdot$ \href{https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v1}{GitHub v1}\item \textbf{2026-12-20, 14:23 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25454102}{doi:10.5281/zenodo.25454102} $\cdot$ \href{https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v2}{GitHub v2}\item \textbf{2026-12-20, 16:06 UTC} --- v3 (Lean~4): \href{https://doi.org/10.5281/zenodo.25455602}{doi:10.5281/zenodo.25455602} $\cdot$ \href{https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v3}{GitHub v3} $\cdot$ \href{https://hexagonmath.org/2612.05101}{Hexagon 2612.05101}\item \textbf{2026-12-20, 16:53 UTC} --- Subsequent: W.~Chen, \href{https://hexagonmath.org/pdf/2612.04936v1}{Hexagon 2612.04936v1} (+3h02m vs.\ Zenodo~v1; +47m vs.\ v3)\item \textbf{2026-12-20, 21:23 UTC} --- Subsequent: J.~Chandler, \href{https://doi.org/10.5281/zenodo.25464126}{zenodo.25464126} (+7h33m Zenodo~v1; +5h17m~v3; cites~v3)\item \textbf{2026-12-21, 01:06 UTC} --- v4 (Palomar): \href{https://doi.org/10.5281/zenodo.25467251}{doi:10.5281/zenodo.25467251} $\cdot$ \href{https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v4}{GitHub v4}\item \textbf{2026-12-21, 02:38 UTC} --- v5 (public chronology and Remark~\ref{rem:chronology}): \href{https://doi.org/10.5281/zenodo.25469082}{doi:10.5281/zenodo.25469082} $\cdot$ \href{https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v5}{GitHub v5}\item \textbf{2026-12-21} --- v6 (this version; polished edition with figures, summary table, and discussion; theorems and Lean scope unchanged): \href{https://doi.org/10.5281/zenodo.25486802}{doi:10.5281/zenodo.25486802} $\cdot$ \href{https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v6}{GitHub v6}\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v5/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-20-000161} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000161&version=1} registers 2 selected statements, Theorem~2.5(a)--(b), on tag \url{https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v3.01/lean} ). 5 of 14 checked statements are proved unconditionally (Lemma~2.6, Section~3.2 local factor unit checks, Section~3.3 CM multiplicity and isogenous Clebsch--Gordan classifications, and Section~4.3 irreducible Artin invariant vanishing), and 9 (Lemma~2.3, Proposition~2.4, Theorem~2.5(a)--(b), Theorem~3.1, Lemma~3.2, Lemma~4.1, Theorem~4.2, and Theorem~4.3) are proved from explicit cited results (Chen~2026, OpenAI-ERH, Liu~2026, Goel~2026, Tate~1979, Serre--Tate~1968, Milne~CM, Scholze~2013, Cogdell--Piatetski-Shapiro~1994, and Jacquet--Piatetski-Shapiro--Shalika~1979) and arithmetic-geometry interfaces passed as theorem inputs (not formalized in Lean, and not custom Lean axioms).}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Three major open problems concern the global $L$-functions of elliptic curves $E$ and Galois representations $\rho$. One is the Hasse--Weil conjecture, which asks for analytic continuation across the critical strip and which is a prerequisite highlighted in the Clay Millennium Birch and Swinnerton-Dyer problem statement \cite{Wiles00}. Another is the Grand Riemann Hypothesis (GRH), which extends Hilbert's 1900 Eighth Problem and the Clay Millennium Riemann Hypothesis \cite{Bombieri00,IK04} and asserts that all nontrivial zeros lie on $\Re u = \tfrac{1}{2}$. A third is Artin's 1923 conjecture together with Langlands's 1970 strong reciprocity program \cite[Question~5]{Langlands70}, where we seek cuspidal automorphy of Galois representations $\rho$ from analytic control of the twisted $L$-functions $\Lambda_K(u, \rho \otimes \chi)$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_grh_landscape.pdf}
+\caption{Hasse--Weil holomorphy, the Grand Riemann Hypothesis, and $\mathrm{GL}_2$/$\mathrm{GL}_3$ strong Artin reciprocity across base fields and $L$-function families. (a)~Previously known results covered Dedekind zeta functions (\cite{OpenAI-ERH}), untwisted elliptic curves and symmetric powers over $\mathbb{Q}$ (\cite{OAI386-RH}), and finite-image Artin $L$-functions (\cite{Liu26}, from which $\mathrm{GL}_2$/$\mathrm{GL}_3$ strong Artin over $\mathbb{Q}$ follows via \cite{CPS94,JPSS79}), whereas higher base fields, multi-curve tensors, and infinite-order angular Hecke twists remained open. (b)~In this paper, we prove in Theorems~\ref{thm:general-engine}, \ref{thm:elliptic}, \ref{thm:unitarytwists}, and~\ref{thm:strongartin} that holomorphy away from exact endpoint poles $e(M)$ and GRH hold over totally real, CM, and cyclic-tower base fields, for arbitrary CM products over every number field, and for all unitary Hecke twists of Artin representations and elliptic symmetric powers, together with $\mathrm{GL}_2$/$\mathrm{GL}_3$ strong Artin reciprocity over every imaginary quadratic field $K$.}
+\label{fig:landscape}
+\end{figure}
+
+Recent work brought both halves of this program close to completion, though a sharp obstacle remained on $\Re u = \tfrac{1}{2}$. On the automorphic side, permanent potential automorphy along universal odd-degree towers and central-character Brauer induction \cite{Goel1,Goel2} give us completed meromorphic continuations and functional equations for $\operatorname{Sym}^m E$ and for multi-curve tensor products of non-CM elliptic curves over totally real, CM, and cyclic-tower fields. Since Brauer induction introduces negative integral exponents, we cannot rule out poles at interior zeros of denominator factors from meromorphic continuation alone \cite[p.~5]{Goel2}.
+
+On the arithmetic intersection side, OpenAI proved the Riemann Hypothesis for elliptic curves over $\mathbb{Q}$ and for all $\operatorname{Sym}^m E$ \cite{OAI386-RH}, and Chen \cite{Chen26} extended that method to pure tensor subquotients $M \in \mathcal{C}_w(D)$ that are built from elliptic curves over arbitrary number fields $D$. Chen proved that the zeta-divided partial $L$-function $F_{S_0}(M, u)$ is holomorphic and nonvanishing on $\Re u > \tfrac{1}{2}$, although that result gives no general continuation across $\Re u = \tfrac{1}{2}$ \cite[Theorem~1.3, p.~2]{Chen26}.
+
+We rule out critical-line poles directly by an Abel--Laplace transform of Chen's one-sided Fej\'er prime-sum inequality \cite[(12.6)]{Chen26}. Since functional symmetry and Chen's nonvanishing on $\Re u > \tfrac{1}{2}$ already clear both open half-planes, we need only exclude poles on $\Re u = \tfrac{1}{2}$. A pole of order $-m > 0$ at $\tfrac{1}{2} + i\gamma$ forces $\Re(-H'/H) \sim -m/\varepsilon \to +\infty$ as $\varepsilon \downarrow 0^+$, whereas when we integrate Chen's $O(X\log(2+|\alpha|))$ Fej\'er bound against the positive Laplace kernel, we get an $\varepsilon$-uniform upper bound that rules out every pole on $\Re u = \tfrac{1}{2}$ while still permitting zeros. From this criterion, together with permanent potential automorphy, CM Galois realizations, and the $\mathrm{GL}_2$ and $\mathrm{GL}_3$ converse theorems, we reach our three main results. In Figure~\ref{fig:landscape}, we compare what was previously known with what we prove here. In Table~\ref{tab:summary}, we list the exact scope and endpoint pole orders $e(M)$ of Theorems~\ref{thm:general-engine}, \ref{thm:elliptic}, \ref{thm:unitarytwists}, and~\ref{thm:strongartin}.
+
+\begin{table}[t]
+\centering
+\caption{Summary of the main theorems proved in this paper, their base fields, exact endpoint pole orders $e(M)$, and conclusions. In Theorem~\ref{thm:general-engine}, (H1)--(H2) denote Euler-product factorization and the completed functional equation for $M \in \mathcal{C}_w(D)$ with norm shift $it_0$; in Theorem~\ref{thm:unitarytwists}, $t \in \mathbb{R}$ is the norm-shift exponent of $\chi = \chi_0 |\cdot|_{\mathbb{A}_K}^{it}$.}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{2.50cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Result & Family / representation & Base field & Endpoint poles & Main conclusion \\
+\midrule
+Theorem~\ref{thm:general-engine} & Any $M \in \mathcal{C}_w(D)$ with (H1)--(H2) & Any number field $D$ & Order $e(M)$ at $-it_0, 1-it_0$ & $\Lambda/\Lambda_D(u+it_0)^{e(M)}$ entire; GRH on $\Re u = \tfrac{1}{2}$ \\
+Theorem~\ref{thm:elliptic}(1) & Admissible non-CM tensors $\otimes_i \operatorname{Sym}^{m_i} E_i \otimes \rho$ & Totally real / CM $F$; cyclic tower $Y$ (from~$F$) & $e(M) = 0$ (entire) & Hasse--Weil holomorphy and GRH \\
+Theorem~\ref{thm:elliptic}(2) & Single curves, CM/isogenous/mixed pairs & $F$, $Y$ (non-CM from $F$); any $D$ for CM products & Exact $e(M)$ (e.g., 1 for untwisted split $2\mid m$ or nonsplit $4\mid m$ CM) & Holomorphy away from $0,1$ and GRH \\
+Theorem~\ref{thm:unitarytwists} & Artin or $\operatorname{Sym}^m E$ twisted by unitary Hecke $\chi$ & Any imaginary quadratic field $K$ & Order $e(M)$ at $-it, 1-it$ & Holomorphy away from $-it, 1-it$, vertical-strip bounds, and GRH \\
+Theorem~\ref{thm:strongartin} & Irreducible $\rho$ of dim.\ $n \in \{2,3\}$ & Any imaginary quadratic field $K$ & $e(M) = 0$ for all $\chi$ & Cuspidal automorphy on $\mathrm{GL}_n(\mathbb{A}_K)$ (strong Artin) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Critical-line pole exclusion and GRH (Theorem~\ref{thm:general-engine}).} For every pure elliptic/Artin tensor subquotient $M \in \mathcal{C}_w(D)$ over a number field $D$ \cite[(1.4)]{Chen26}, we prove in Proposition~\ref{prop:abel-laplace} that
+\[
+\Re\!\left(-\frac{F_{S_0}'}{F_{S_0}}\!\left(M,\; \frac{1}{2}+\varepsilon+i\alpha\right)\right) \le C_M \log(2+|\alpha|)
+\]
+for all $\varepsilon > 0$ and $\alpha \in \mathbb{R}$. Whenever a completed unitarized $L$-function $\Lambda(u)$ with norm shift $it_0$ admits a meromorphic continuation and a functional equation whose omitted local factors are holomorphic and nonzero on $\Re u \ge \tfrac{1}{2}$, we prove that $\Lambda(u)/\Lambda_D(u+it_0)^{e(M)}$ is \emph{entire} and that all its zeros lie on $\Re u = \tfrac{1}{2}$. Hence $\Lambda(u)$ is holomorphic on $\mathbb{C} \setminus \{-it_0, 1-it_0\}$, it has poles of exact order $e(M)$ at both endpoints, and it satisfies GRH.
+\item \textbf{Hasse--Weil holomorphy and GRH for elliptic families (Theorem~\ref{thm:elliptic}).} We let $F$ be any totally real or CM number field, and we let $Y$ be any base field in the cyclic-tower construction of \cite[Theorem~G]{Goel2}, where $Y = F$ is allowed. We prove entireness and GRH for every non-CM elliptic curve $E/F$, for every $\operatorname{Sym}^m E$ ($m \ge 1$), and for every admissible multi-curve tensor product of pairwise geometrically nonisogenous non-CM curves (which includes all pairs $\operatorname{Sym}^m E_1 \otimes \operatorname{Sym}^n E_2$ and block types $(m)$, $(1,1)$, $(1,2)$, $(m,1,2)$, $(1,2,1,2)$), with any finite Artin twist $\rho$ that factors through a finite Galois extension $P/Y$ where $P/YR$ is abelian (for a finite Galois totally real or CM extension $R/F$; see Section~\ref{sec:elliptic}). We also settle every single curve or pair of curves with arbitrary positive exponents, so we cover split and nonsplit CM curves, geometrically isogenous non-CM pairs, and mixed pairs. Over any number field $D$, we obtain the same conclusion with exact endpoint pole order $e(M)$ for arbitrary finite products of CM curves with any finite-image twist $\rho$.
+\item \textbf{All unitary Hecke twists and $\mathrm{GL}_2/\mathrm{GL}_3$ strong Artin over imaginary quadratic fields (Theorems~\ref{thm:unitarytwists} and~\ref{thm:strongartin}).} Over any imaginary quadratic field $K$, with no restriction on the class number, we realize the angular factor $\chi_0$ of every unitary Hecke character $\chi = \chi_0 |\cdot|_{\mathbb{A}_K}^{it}$ in $\mathcal{C}_d(K)$ through the $\ell$-adic cohomology lines of a CM elliptic curve over the Hilbert class field of $K$ (Lemma~\ref{lem:angular}). From this realization, we prove holomorphy away from $-it$ and $1 - it$, vertical-strip boundedness via Nevanlinna theory and Phragm\'en--Lindel\"of (Lemma~\ref{lem:bv-strips}), and GRH for all unitary Hecke twists $B \otimes \chi$ of Artin representations and elliptic symmetric powers over $K$. By the $\mathrm{GL}_2$ converse theorem \cite[Theorem~1, p.~165]{CPS94} and the $\mathrm{GL}_3$ converse theorem \cite[Theorem~13.6, p.~241]{JPSS79}, we prove that every irreducible two- or three-dimensional complex Artin representation $\rho$ over $K$ corresponds to a cuspidal automorphic representation of $\mathrm{GL}_2(\mathbb{A}_K)$ or $\mathrm{GL}_3(\mathbb{A}_K)$ that matches local Langlands parameters at every place.
+\end{itemize}
+
+\subsection*{Organization}
+In Section~\ref{sec:engine}, we prove our Abel--Laplace pole-exclusion criterion (Proposition~\ref{prop:abel-laplace} and Theorem~\ref{thm:general-engine}) and the vertical-strip boundedness lemma (Lemma~\ref{lem:bv-strips}). Section~\ref{sec:elliptic} checks temperedness and unitarity at every finite and archimedean place, proves Lemma~\ref{lem:artin-hecke}, and classifies the CM, isogenous, and mixed-pair cases for Theorem~\ref{thm:elliptic}. In Section~\ref{sec:artin}, we build the CM elliptic realization of angular Hecke characters $\chi_0$ over $K$ and prove Theorems~\ref{thm:unitarytwists} and~\ref{thm:strongartin}; in Remark~\ref{rem:artin-context}, we compare these results with prior Artin and Hecke-twist work over $\mathbb{Q}$ and $K$. Section~\ref{sec:discussion} records three open directions that lie beyond our current methods.
+
+\begin{remark}[Chronology and subsequent preprints]\label{rem:chronology}
+Subsequent to this paper's public release on Zenodo (seven hours and thirty-three minutes earlier for our first version, and five hours and seventeen minutes earlier for our third version; see Footnote~1), J.~Chandler posted a preprint (Zenodo~25464126) citing our later third version and summarizing our theorems alongside W.~Chen's subsequent preprint (Hexagon~2612.04936v1, posted three hours and two minutes after our first version and forty-seven minutes after our third version) as prior claims. Preceding Chandler's subsequent claims by over seven and a half hours, our earlier paper proves substantially broader results across far wider families of curves and fields while also providing a verified Lean formalization and Palomar registration (see Footnote~2 for exact Lean and Palomar scopes). Specifically, whereas Chandler's Theorem~C addresses only the critical-line zero statement for a single elliptic curve over a totally real or imaginary quadratic field (assuming modularity in the non-CM case), Theorems~\ref{thm:general-engine}, \ref{thm:elliptic}, \ref{thm:unitarytwists}, and~\ref{thm:strongartin} of the present paper establish unconditional Hasse--Weil holomorphy and the Grand Riemann Hypothesis for every elliptic curve, every symmetric power $\operatorname{Sym}^m E$ ($m \ge 1$), every admissible multi-curve tensor product of non-CM elliptic curves, and all split and nonsplit CM curves and mixed pairs over every totally real or CM field $F$ as well as Goel's cyclic-tower and mixed-signature base fields $Y$ (with non-CM curves base-changed from $F$), together with finite Artin twists factoring through finite Galois extensions $P/Y$ containing $YR$ with $P/YR$ abelian (for a finite Galois totally real or CM extension $R/F$), plus all unitary Hecke twists and the $\mathrm{GL}_2$ and $\mathrm{GL}_3$ strong Artin conjectures over every imaginary quadratic field.
+\end{remark}
+
+\section{An Abel--Laplace Pole-Exclusion Criterion}\label{sec:engine}
+
+For the rest of the paper, we fix an isomorphism $\iota:\overline{\mathbb{Q}}_\ell \simeq \mathbb{C}$ for an auxiliary prime $\ell$, and we vary $\ell$ whenever we check local compatibility at finite places. Given a number field $D$, we write $\Gamma_D = \operatorname{Gal}(\overline{\mathbb{Q}}/D)$, we let $v$ range over the finite places of $D$ with norm $q_v = \mathrm{N}v$, and we write $\zeta_D(u)$ and $\Lambda_D(u)$ for the incomplete and completed Dedekind zeta functions of $D$:
+\[
+\Lambda_D(u) = |d_D|^{u/2}\,\Gamma_{\mathbb{R}}(u)^{r_1(D)}\,\Gamma_{\mathbb{C}}(u)^{r_2(D)}\,\zeta_D(u),
+\]
+where $\Gamma_{\mathbb{R}}(u) = \pi^{-u/2}\Gamma(u/2)$, $\Gamma_{\mathbb{C}}(u) = 2(2\pi)^{-u}\Gamma(u)$, and $d_D$ is the discriminant of $D$. We recall that $\Lambda_D(u) = \Lambda_D(1-u)$ is meromorphic of order $1$ on $\mathbb{C}$ and is holomorphic away from simple poles at $u=0$ and $u=1$. From the Extended Riemann Hypothesis for Dedekind zeta functions \cite[Theorem~1.1]{OpenAI-ERH} on $0 < \Re u < 1$, together with \cite[Proposition~3.1 and~(4.1), p.~16]{Liu26} and the functional equation, which together rule out zeros on $\Re u \in \{0,1\}$, every zero of $\Lambda_D(u)$ lies on $\Re u = \tfrac{1}{2}$.
+
+\subsection{Pure elliptic tensor subquotients and Chen's input}
+
+Following Chen \cite[\S1.1, eq.~(1.4)]{Chen26}, we consider the following class of $\Gamma_D$-representations.
+
+\begin{definition}[Chen's class $\mathcal{C}_w(D)$]\label{def:chen-class}
+Let $D$ be a number field and let $w \in \mathbb{Z}$. A continuous finite-dimensional $\overline{\mathbb{Q}}_\ell$-representation $M$ of $\Gamma_D$ belongs to $\mathcal{C}_w(D)$ if there exist a finite extension $D'/D$, finitely many elliptic curves $E_{\alpha i}/D'$, and integers $d_\alpha \ge 0$ and $a_\alpha \in \mathbb{Z}$ with $d_\alpha - 2a_\alpha = w$ such that $M|_{\Gamma_{D'}}$ is a subquotient of the finite direct sum
+\begin{equation}\label{eq:chen-14}
+\bigoplus_{\alpha} \left(\bigotimes_{i=1}^{d_\alpha} H^1_{\mathrm{\acute{e}t}}(E_{\alpha i,\overline{\mathbb{Q}}}, \overline{\mathbb{Q}}_\ell)\right)\!(a_\alpha),
+\end{equation}
+where empty tensor products ($d_\alpha = 0$) and Tate twists of either sign are allowed. For $M \in \mathcal{C}_w(D)$ and any finite place $v$ of $D$ unramified in $M$, we define the unitarized geometric Frobenius operator
+\[
+T_v(M) := q_v^{-w/2}\,\mathrm{Frob}_v^{\mathrm{geom}}\big|_{M},
+\]
+and we define the invariant multiplicity
+\begin{equation}\label{eq:eM-def}
+e(M) := \begin{cases}
+\dim_{\overline{\mathbb{Q}}_\ell} M(w/2)^{\Gamma_D}, & \text{if $w$ is even},\\
+0, & \text{if $w$ is odd}.
+\end{cases}
+\end{equation}
+\end{definition}
+
+\begin{remark}[Scalar extension and duality in $\mathcal{C}_w(D)$]\label{rem:chen-closure}
+Two structural facts about Definition~\ref{def:chen-class} follow directly from \cite[\S\S13.1--13.2]{Chen26}:
+\begin{enumerate}
+\item \emph{Coefficients over $\overline{\mathbb{Q}}_\ell$.} Chen \cite[\S1.1, p.~2]{Chen26} fixes an identification $\overline{\mathbb{Q}}_\ell \simeq \mathbb{C}$ and allows $M$ over $\overline{\mathbb{Q}}_\ell$ right before~(1.4). In \cite[Lemma~13.1 and \S13.2]{Chen26}, the $\operatorname{Hom}$-spaces are compared and the projector descends in the comparison bases of~\cite[\S4.2]{Chen26}, so \cite[Theorem~1.3]{Chen26} and its proof apply to Definition~\ref{def:chen-class}.
+\item \emph{Closure under contragredients.} By the Weil pairing, $H^1_{\mathrm{\acute{e}t}}(E_{\overline{\mathbb{Q}}}, \overline{\mathbb{Q}}_\ell)^\vee \simeq H^1_{\mathrm{\acute{e}t}}(E_{\overline{\mathbb{Q}}}, \overline{\mathbb{Q}}_\ell)(1)$, so the dual of a summand $\bigl(\bigotimes_{i=1}^{d_\alpha} H^1(E_{\alpha i})\bigr)(a_\alpha)$ of weight $w = d_\alpha - 2a_\alpha$ is $\bigl(\bigotimes_{i=1}^{d_\alpha} H^1(E_{\alpha i})\bigr)(d_\alpha - a_\alpha)$, which has weight $d_\alpha - 2(d_\alpha - a_\alpha) = -w$. Thus $M \in \mathcal{C}_w(D)$ implies $M^\vee \in \mathcal{C}_{-w}(D)$. At every unramified place $v$, we have $T_v(M^\vee) = q_v^{w/2}(\mathrm{Frob}_v^{\mathrm{geom}}|_{M^\vee}) = (T_v(M)^{-1})^{\mathsf{t}}$. Since $M$ is semisimple \cite[Theorem~1.3]{Chen26}, for even $w$ we obtain $e(M^\vee) = \dim (M^\vee(-w/2))^{\Gamma_D} = \dim (M(w/2)^{\Gamma_D})^\vee = e(M)$, while for odd $w$ both multiplicities vanish.
+\end{enumerate}
+\end{remark}
+
+For any finite set $S$ of finite places of $D$ containing all places ramified in $M$, we define the incomplete unitarized $L$-function on $\Re u > 1$ by
+\[
+L^S(M, u + w/2) := \prod_{v \notin S} \det\!\bigl(1 - q_v^{-u} T_v(M)\bigr)^{-1},
+\qquad
+F_S(M, u) := \frac{L^S(M, u + w/2)}{\zeta_D^S(u)^{e(M)}},
+\]
+where $\zeta_D^S(u) = \prod_{v \notin S}(1 - q_v^{-u})^{-1}$. We record the exact analytic input from Chen \cite[\S\S12--13]{Chen26}.
+
+\begin{lemma}[Chen's realization and one-sided Fej\'er bound]\label{lem:chen-input}
+Let $M \in \mathcal{C}_w(D)$. There exist a finite set $S_0$ of finite places of $D$ (all places above a finite set of rational primes containing $\ell$, Chen's auxiliary omitted primes \cite[p.~6]{Chen26}, all rational primes below ramified places of $M$ or of a Galois splitting field $F/\mathbb{Q}$ for~\eqref{eq:chen-14}, and all rational primes below bad-reduction places of any $E_{\alpha i}$ over $F$), a compact group $K$, a continuous finite-dimensional unitary representation $U'$ of $K$ with $(U')^K = 0$, and a constant $C_M > 0$ such that, writing $P$ for the set of rational primes having no place in $S_0$ and $b_{U'}(p^a) = \mathbb{E}_p \operatorname{Tr} U'(k_p^a)$ for $p \in P$ and $a \ge 1$:
+\begin{enumerate}
+\item[(i)] For every $p \in P$ and $a \ge 1$,
+\begin{equation}\label{eq:chen-135}
+b_{U'}(p^a) = \sum_{\substack{v \mid p \\ f_v \mid a}} f_v \Bigl(\operatorname{Tr}\bigl(T_v(M)^{a/f_v}\bigr) - e(M)\Bigr),
+\end{equation}
+where $f_v = [\kappa(v):\mathbb{F}_p]$ is the residue degree of $v$, and on $\Re u > 1$,
+\begin{equation}\label{eq:chen-123}
+F_{S_0}(M, u) = F_{U'}(u) := \exp\!\left(\sum_{p \in P} \sum_{a \ge 1} \frac{b_{U'}(p^a)}{a\,p^{au}}\right).
+\end{equation}
+\item[(ii)] The function $F_{S_0}(M, u)$ extends to a holomorphic nonvanishing function on $\Re u > \tfrac{1}{2}$, and we have
+\begin{equation}\label{eq:chen-121}
+\left|\sum_{\substack{p \in P,\, a \ge 1 \\ p^a \le x}} (\log p)\, b_{U'}(p^a)\right| \le C_M \sqrt{x}\,\log^2(2x) \qquad (\forall x \ge 2).
+\end{equation}
+\item[(iii)] Writing $l = a \log p$ and $c_l := (\log p)\,p^{-a/2}\,b_{U'}(p^a)$ for $p \in P$ and $a \ge 1$, we have for every $X \ge 0$ and every $\alpha \in \mathbb{R}$,
+\begin{equation}\label{eq:chen-126}
+\Re \sum_{0 < l < X} c_l e^{-i\alpha l}(X - l) \le C_M\, X \log(2 + |\alpha|).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Items~(i) and~(ii) are proved verbatim in \cite[Theorem~12.1, eqs.~(12.1)--(12.3), and \S13.3, eqs.~(13.2)--(13.5), pp.~47 and~51--52]{Chen26}. For~(iii), \cite[\S12.3, eq.~(12.6), pp.~49--50]{Chen26} gives~\eqref{eq:chen-126} for all $X \ge 1$ and $\alpha \in \mathbb{R}$ with some constant $C_{U'} > 0$. Setting $c_{\log 2} := 0$ if $2 \notin P$, we note that every $l = a \log p$ obeys $l \ge \log 2$. Hence the sum in~\eqref{eq:chen-126} is empty for $0 \le X \le \log 2$, while for $\log 2 < X < 1$ it has at most the single term $l = \log 2$, bounded in modulus by $|c_{\log 2}|(X - \log 2) \le (|c_{\log 2}|/\log 2)\,X \log(2 + |\alpha|)$. Adding $|c_{\log 2}|/\log 2$ to $C_{U'}$ extends~\eqref{eq:chen-126} to all $X \ge 0$.
+\end{proof}
+
+\subsection{The Abel--Laplace logarithmic derivative bound}
+
+In our key analytic step, we convert Chen's one-sided Fej\'er inequality~\eqref{eq:chen-126} into a uniform upper bound on $\Re(-F_{S_0}'/F_{S_0})$ as we approach any point $\tfrac{1}{2} + i\alpha$ on the critical line, without an explicit formula or zero-density estimate. A pole of order $-m > 0$ on $\Re u = \tfrac{1}{2}$ sends $\Re(-H'/H) \sim -m/\varepsilon \to +\infty$ as $\varepsilon \downarrow 0^+$; a zero sends it to $-\infty$. By integrating the Fej\'er sum against the positive Laplace kernel $\varepsilon^2 e^{-\varepsilon X}$, we average Chen's $O(X\log(2+|\alpha|))$ bound into an $\varepsilon$-independent ceiling that excludes every pole while still allowing zeros.
+
+\begin{proposition}[Uniform critical-line upper bound]\label{prop:abel-laplace}
+Let $M \in \mathcal{C}_w(D)$, and let $S_0$, $F_{S_0}(M, u)$, and $C_M > 0$ be as in Lemma~\ref{lem:chen-input}. Then for every $\alpha \in \mathbb{R}$ and every real $\varepsilon > 0$,
+\begin{equation}\label{eq:logderiv-bound}
+\Re\!\left(-\frac{F_{S_0}'}{F_{S_0}}\!\left(M,\; \frac{1}{2} + \varepsilon + i\alpha\right)\right) \le C_M \log(2 + |\alpha|).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $\alpha \in \mathbb{R}$. By unique factorization, each positive real number $l = a \log p$ with $p \in P$ prime and $a \ge 1$ determines $(p,a)$ uniquely. For $X \ge 0$, we define
+\[
+S_\alpha(X) := \sum_{0 < l \le X} c_l e^{-i\alpha l},
+\qquad
+P_\alpha(X) := \sum_{0 < l < X} c_l e^{-i\alpha l}(X - l) = \int_0^X S_\alpha(y)\,dy,
+\]
+where the integral identity holds by Fubini's theorem since the sum is finite for each $X$.
+
+\emph{Polynomial growth of $S_\alpha$ and $P_\alpha$.}
+Set $A(x) := \sum_{p \in P,\, a \ge 1,\, p^a \le x} (\log p)\,b_{U'}(p^a)$ for $x \ge 1$. Then $A(x) = 0$ on $[1,2)$ and $|A(x)| \le C_M \sqrt{x}\,\log^2(2x)$ for all $x \ge 2$ by~\eqref{eq:chen-121}. For $0 \le X < \log 2$ we have $S_\alpha(X) = 0$. For $X \ge \log 2$, we write $S_\alpha(X)$ as a Riemann--Stieltjes integral and integrate by parts:
+\[
+S_\alpha(X) = \int_{2^-}^{e^X} x^{-1/2 - i\alpha}\,dA(x)
+= e^{-X(1/2 + i\alpha)} A(e^X) + \left(\frac{1}{2} + i\alpha\right)\int_2^{e^X} A(x)\,x^{-3/2 - i\alpha}\,dx.
+\]
+Substituting~\eqref{eq:chen-121} into both terms, we obtain
+\begin{align*}
+|S_\alpha(X)|
+&\le C_M (X + \log 2)^2 + C_M\!\left(\frac{1}{2} + |\alpha|\right)\int_2^{e^X} \frac{\log^2(2x)}{x}\,dx \\
+&\le C_M (X + \log 2)^2 + \frac{C_M}{3}\!\left(\frac{1}{2} + |\alpha|\right)(X + \log 2)^3.
+\end{align*}
+Thus $|S_\alpha(X)| \ll_{M} (1 + |\alpha|)(1 + X)^3$ for all $X \ge 0$, and integrating over $y \in [0, X]$ yields
+\begin{equation}\label{eq:P-poly}
+|P_\alpha(X)| \le \int_0^X |S_\alpha(y)|\,dy \ll_M (1 + |\alpha|)(1 + X)^4 \qquad (\forall X \ge 0).
+\end{equation}
+
+\emph{Analytic continuation of the Laplace transform.}
+From~\eqref{eq:P-poly}, we see that the Laplace integral
+\[
+G_\alpha(z) := z^2 \int_0^\infty e^{-zX} P_\alpha(X)\,dX
+\]
+converges absolutely and locally uniformly on $\{z \in \mathbb{C} : \Re z > 0\}$, defining a holomorphic function there. For $\Re z > \tfrac{1}{2}$, Lemma~\ref{lem:chen-input} gives $|b_{U'}(p^a)| \le \dim U'$, so
+\[
+\sum_{l > 0} |c_l| \int_l^\infty (X - l) e^{-(\Re z) X}\,dX
+= \frac{1}{(\Re z)^2} \sum_{p \in P} \sum_{a \ge 1} \frac{(\log p)\,|b_{U'}(p^a)|}{p^{a(1/2 + \Re z)}} < \infty
+\]
+since $\tfrac{1}{2} + \Re z > 1$. Applying Fubini--Tonelli on $\{\Re z > \tfrac{1}{2}\}$ together with $z^2 \int_l^\infty (X - l) e^{-zX}\,dX = e^{-zl}$, we find
+\begin{equation}\label{eq:laplace-id}
+G_\alpha(z) = \sum_{l > 0} c_l e^{-(z + i\alpha) l}
+= \sum_{p \in P} \sum_{a \ge 1} \frac{(\log p)\,b_{U'}(p^a)}{p^{a(1/2 + z + i\alpha)}}
+= -\frac{F_{S_0}'}{F_{S_0}}\!\left(M,\; \frac{1}{2} + z + i\alpha\right),
+\end{equation}
+where we differentiate~\eqref{eq:chen-123} term by term on $\Re(\tfrac{1}{2} + z + i\alpha) > 1$.
+
+By Lemma~\ref{lem:chen-input}(ii), $u \mapsto F_{S_0}(M, u)$ is holomorphic and nonvanishing on $\{\Re u > \tfrac{1}{2}\}$, so the right-hand side of~\eqref{eq:laplace-id} is holomorphic on $\{\Re z > 0\}$. By the identity theorem, we have $G_\alpha(z) = -(F_{S_0}'/F_{S_0})(M, \tfrac{1}{2} + z + i\alpha)$ throughout $\{\Re z > 0\}$.
+
+\emph{Evaluation on the positive real axis.}
+Specializing~\eqref{eq:laplace-id} to real $z = \varepsilon > 0$, taking real parts, and substituting~\eqref{eq:chen-126}, we obtain
+\begin{align*}
+\Re\!\left(-\frac{F_{S_0}'}{F_{S_0}}\!\left(M,\; \frac{1}{2} + \varepsilon + i\alpha\right)\right)
+&= \varepsilon^2 \int_0^\infty e^{-\varepsilon X} \Re P_\alpha(X)\,dX \\
+&\le \varepsilon^2 \int_0^\infty e^{-\varepsilon X}\, C_M X \log(2 + |\alpha|)\,dX
+= C_M \log(2 + |\alpha|),
+\end{align*}
+since $\varepsilon^2 \int_0^\infty X e^{-\varepsilon X}\,dX = 1$. This proves~\eqref{eq:logderiv-bound}.
+\end{proof}
+
+\subsection{Critical-line pole exclusion and the Grand Riemann Hypothesis}
+
+From Proposition~\ref{prop:abel-laplace}, we rule out critical-line poles for any meromorphic completion of $L(M, s)$ whose omitted local factors are units on $\Re u \ge \tfrac{1}{2}$. We allow an imaginary norm shift $u \mapsto u + it_0$ with $t_0 \in \mathbb{R}$ so that we can handle arbitrary unitary Hecke twists in Section~\ref{sec:artin}. In Figure~\ref{fig:mechanism}, we illustrate the complex $u$-plane geometry that underlies Theorem~\ref{thm:general-engine} and Lemma~\ref{lem:bv-strips}.
+
+\begin{theorem}[General pole-exclusion and GRH theorem]\label{thm:general-engine}
+Let $M \in \mathcal{C}_w(D)$ over a number field $D$, let $t_0 \in \mathbb{R}$, and suppose that a pair of meromorphic functions $\Lambda(u)$ and $\widetilde{\Lambda}(u)$ on $\mathbb{C}$ satisfies the following two properties for some finite set $S$ of finite places of $D$ containing the set $S_0$ of Lemma~\ref{lem:chen-input} for both $M$ and $M^\vee$:
+\begin{enumerate}
+\item[(H1)] \emph{Euler-product factorization.} On $\Re u > 1$,
+\[
+\Lambda(u) = \Phi_S(u)\, L^S\!\left(M,\; u + it_0 + \frac{w}{2}\right),
+\qquad
+\widetilde{\Lambda}(u) = \widetilde{\Phi}_S(u)\, L^S\!\left(M^\vee,\; u - it_0 - \frac{w}{2}\right),
+\]
+where $\Phi_S(u)$ and $\widetilde{\Phi}_S(u)$ are meromorphic on $\mathbb{C}$ and are holomorphic and nonvanishing on the closed half-plane $\Re u \ge \tfrac{1}{2}$.
+\item[(H2)] \emph{Functional equation.} There is an entire nonvanishing function $\varepsilon(u)$ on $\mathbb{C}$ such that
+\[
+\Lambda(u) = \varepsilon(u)\,\widetilde{\Lambda}(1 - u) \qquad (\forall u \in \mathbb{C}).
+\]
+\end{enumerate}
+Set $e := e(M) = e(M^\vee)$ as in~\eqref{eq:eM-def}. Then:
+\begin{enumerate}
+\item[(a)] The quotient
+\[
+H(u) := \frac{\Lambda(u)}{\Lambda_D(u + it_0)^e}
+\]
+is an \emph{entire} function on $\mathbb{C}$, and every zero of $H(u)$ lies on the critical line $\Re u = \tfrac{1}{2}$.
+\item[(b)] The function $\Lambda(u)$ is holomorphic on $\mathbb{C} \setminus \{-it_0,\, 1 - it_0\}$, has poles of exact order $e$ at $u = -it_0$ and $u = 1 - it_0$ (in particular, $\Lambda(u)$ is entire if $e = 0$), and \emph{every zero of $\Lambda(u)$ lies on $\Re u = \tfrac{1}{2}$}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We define the meromorphic quotients
+\[
+H(u) := \frac{\Lambda(u)}{\Lambda_D(u + it_0)^e},
+\qquad
+\widetilde{H}(u) := \frac{\widetilde{\Lambda}(u)}{\Lambda_D(u - it_0)^e}.
+\]
+Because $\Lambda_D(1 - u - it_0) = \Lambda_D(u + it_0)$, hypothesis~(H2) gives
+\begin{equation}\label{eq:H-fe}
+H(u) = \varepsilon(u)\,\widetilde{H}(1 - u).
+\end{equation}
+
+\emph{The open right and left half-planes.}
+Write $\Lambda_D(u) = \Phi_{D, S}(u)\,\zeta_D^S(u)$, where
+\[
+\Phi_{D,S}(u) = |d_D|^{u/2}\,\Gamma_{\mathbb{R}}(u)^{r_1(D)}\,\Gamma_{\mathbb{C}}(u)^{r_2(D)} \prod_{v \in S} (1 - q_v^{-u})^{-1}.
+\]
+Every factor of $\Phi_{D,S}(u)$ is holomorphic and nonvanishing on $\Re u > 0$, so $\Phi_{D,S}(u + it_0)$ is holomorphic and nonvanishing on $\Re u > 0$, and in particular on $\Re u \ge \tfrac{1}{2}$. For each $v \in S \setminus S_0$, \cite[(13.3), p.~52]{Chen26} shows that $T_v(M)$ has the characteristic polynomial of a unitary matrix, so every eigenvalue has modulus $1$. Thus
+\[
+Q_{S \setminus S_0}(u) := \prod_{v \in S \setminus S_0} \frac{\det(1 - q_v^{-(u+it_0)} T_v(M))}{(1 - q_v^{-(u+it_0)})^e}
+\]
+is holomorphic and nonvanishing on $\Re u > 0$. Setting $E(u) := \Phi_S(u)\,Q_{S \setminus S_0}(u)\,\Phi_{D,S}(u + it_0)^{-e}$, we see from~(H1) that $E(u)$ is holomorphic and nonvanishing on $\Re u \ge \tfrac{1}{2}$, and analytic continuation from $\Re u > 1$ gives
+\begin{equation}\label{eq:H-factor}
+H(u) = E(u)\, F_{S_0}(M, u + it_0) \qquad \text{on } \Re u > \frac{1}{2}.
+\end{equation}
+By Lemma~\ref{lem:chen-input}(ii), $F_{S_0}(M, u + it_0)$ is holomorphic and nonvanishing on $\Re u > \tfrac{1}{2}$, so $H(u)$ is holomorphic and nonvanishing on $\Re u > \tfrac{1}{2}$. Applying the same argument to $M^\vee \in \mathcal{C}_{-w}(D)$ with $-t_0$ in place of $t_0$ (using Remark~\ref{rem:chen-closure}(2)), we see that $\widetilde{H}(u)$ is holomorphic and nonvanishing on $\Re u > \tfrac{1}{2}$. From~\eqref{eq:H-fe} and nonvanishing of $\varepsilon(u)$, we deduce that $H(u)$ is holomorphic and nonvanishing on $\Re u < \tfrac{1}{2}$ as well.
+
+\emph{Exclusion of poles on $\Re u = \tfrac{1}{2}$.}
+Fix $u_0 = \tfrac{1}{2} + i\gamma$ ($\gamma \in \mathbb{R}$) and put $m := \operatorname{ord}_{u_0}(H) \in \mathbb{Z}$. As real $\varepsilon \downarrow 0^+$, meromorphy of $H$ near $u_0$ gives
+\[
+-\frac{H'}{H}\!\left(\frac{1}{2} + \varepsilon + i\gamma\right) = -\frac{m}{\varepsilon} + O_{H, u_0}(1).
+\]
+Since $E(u)$ is holomorphic and nonvanishing at $u_0$, its logarithmic derivative $-E'/E$ stays bounded near $u_0$. Differentiating~\eqref{eq:H-factor} and applying Proposition~\ref{prop:abel-laplace} at $\alpha = \gamma + t_0$, we find that for all sufficiently small $\varepsilon > 0$,
+\begin{align*}
+-\frac{m}{\varepsilon} + O_{H,u_0}(1)
+&= \Re\!\left(-\frac{H'}{H}\!\left(\frac{1}{2} + \varepsilon + i\gamma\right)\right) \\
+&= \Re\!\left(-\frac{F_{S_0}'}{F_{S_0}}\!\left(M,\; \frac{1}{2} + \varepsilon + i(\gamma + t_0)\right)\right) + O_{E,u_0}(1) \\
+&\le C_M \log(2 + |\gamma + t_0|) + O_{E,u_0}(1).
+\end{align*}
+Multiplying by $\varepsilon > 0$ and letting $\varepsilon \downarrow 0^+$ gives $-m \le 0$, so $m \ge 0$. Since $\gamma \in \mathbb{R}$ was arbitrary, $H(u)$ has no poles on $\Re u = \tfrac{1}{2}$. Together with the open half-plane results, this shows that $H(u)$ is entire and nonvanishing off $\Re u = \tfrac{1}{2}$, proving~(a).
+
+\emph{Deduction of~(b).}
+We have $\Lambda(u) = \Lambda_D(u + it_0)^e\, H(u)$. Because $H(u)$ is entire and nonzero at $-it_0$ and $1 - it_0$, while $\Lambda_D(u + it_0)$ is holomorphic away from simple poles at $-it_0$ and $1 - it_0$ with all zeros on $\Re u = \tfrac{1}{2}$ (by \cite[Theorem~1.1]{OpenAI-ERH}, \cite[(4.1), p.~16]{Liu26}, and its functional equation), we conclude that $\Lambda(u)$ is holomorphic on $\mathbb{C} \setminus \{-it_0, 1 - it_0\}$, has poles of exact order $e$ at both endpoints, and has all zeros on $\Re u = \tfrac{1}{2}$.
+\end{proof}
+
+\subsection{Finite-order entire quotients and vertical-strip boundedness}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_abel_laplace_strip.pdf}
+\caption{Analytic geometry in the complex $u$-plane for Theorem~\ref{thm:general-engine} and Lemma~\ref{lem:bv-strips}. From Chen's input, we have holomorphy and nonvanishing on $\Re u > \tfrac{1}{2}$, functional symmetry reflects this region to $\Re u < \tfrac{1}{2}$, and from the Abel--Laplace bound along $\tfrac{1}{2} + \varepsilon + i\gamma$, we rule out every critical-line pole (red). Hence all zeros of $\Lambda(u)$ lie on $\Re u = \tfrac{1}{2}$ (green), the only poles have exact order $e(M)$ at $-it_0$ and $1 - it_0$, and by Phragm\'en--Lindel\"of we bound $Q(u)$ across every strip $1 - \sigma_2' \le \Re u \le \sigma_2'$.}
+\label{fig:mechanism}
+\end{figure}
+
+For the converse theorems in Section~\ref{sec:artin}, we also need uniform bounds in vertical strips. We now prove a self-contained complex-analytic lemma that converts finite-order meromorphic continuation into vertical-strip bounds once Theorem~\ref{thm:general-engine} gives holomorphy across the critical strip.
+
+\begin{lemma}[Finite-order entire quotients and Phragm\'en--Lindel\"of]\label{lem:bv-strips}
+Let $\Lambda(u) = \prod_{j=1}^J \Lambda_j(u)^{b_j}$ ($b_j \in \mathbb{Z}$), where each $\Lambda_j(u)$ is meromorphic of finite Nevanlinna order at most $\rho$ on $\mathbb{C}$ (for example, completed Hecke or automorphic $L$-functions with $\rho = 1$). Suppose that:
+\begin{enumerate}
+\item[(i)] $\Lambda(u)$ is holomorphic on $\mathbb{C} \setminus \{-it_0,\, 1 - it_0\}$ with poles of order at most $e$ at $-it_0$ and $1 - it_0$, for some integer $e \ge 0$ and $t_0 \in \mathbb{R}$;
+\item[(ii)] there exists $\sigma_2 > 1$ such that for every $\sigma \ge \sigma_2$, the polynomial-weighted function $Q(u) := (u + it_0)^e(u - 1 + it_0)^e \Lambda(u)$ is bounded on $\Re u = \sigma$ and on $\Re u = 1 - \sigma$. (This holds automatically if $\Lambda(u) = \varepsilon(u)\widetilde{\Lambda}(1-u)$ with $|\varepsilon(\sigma+it)|$ independent of $t$, both Euler products converge absolutely on $\Re u \ge \sigma_2$, and the archimedean Gamma factors decay exponentially in $|t|$ on vertical lines.)
+\end{enumerate}
+Then the entire function $Q(u)$ has finite order at most $\rho$ and is uniformly bounded on every vertical strip $a \le \Re u \le b$ ($-\infty < a < b < \infty$). In particular, if $e = 0$, then $\Lambda(u)$ is entire and bounded in every vertical strip of finite width; if $e > 0$, then $\Lambda(u)$ is bounded in every vertical strip outside open disks around $-it_0$ and $1 - it_0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Finite order of $Q(u)$.}
+We use the standard Nevanlinna counting functions $N(r, 0, f)$ and $N(r, \infty, f)$ including the origin with weight $\log r$, so $T(r, f) = m(r, f) + N(r, \infty, f)$. For any nonzero meromorphic $f$ with leading Laurent term $c_k u^k$ at $0$, Jensen's formula gives
+\[
+\frac{1}{2\pi}\int_0^{2\pi} \log|f(re^{i\theta})|\,d\theta = \log|c_k| + N(r, 0, f) - N(r, \infty, f),
+\]
+so $T(r, 1/f) = T(r, f) - \log|c_k|$. By subadditivity of $T(r, \cdot)$ under multiplication, for every $\delta > 0$ and all sufficiently large $r$ we obtain
+\[
+T(r, Q) \le 2e \log^+ r + \sum_{j=1}^J |b_j|\, T(r, \Lambda_j) + O(1) \ll_\delta r^{\rho + \delta}.
+\]
+Because $Q$ is entire, $\log^+|Q|$ is continuous and subharmonic on $\mathbb{C}$. For $0 < r < R$ and $|u| \le r$, the Poisson integral on $|z| \le R$ yields
+\[
+\log^+|Q(u)|
+\le \frac{1}{2\pi}\int_0^{2\pi} \frac{R^2 - |u|^2}{|Re^{i\theta} - u|^2}\,\log^+|Q(Re^{i\theta})|\,d\theta
+\le \frac{R + r}{R - r}\, m(R, Q)
+= \frac{R + r}{R - r}\, T(R, Q).
+\]
+Setting $R = 2r$ gives $\log M(r, Q) \le 3 T(2r, Q) \ll_\delta r^{\rho + \delta}$ for all $\delta > 0$, so $Q$ has finite order at most $\rho$.
+
+\emph{Phragm\'en--Lindel\"of on vertical strips.}
+Fix a vertical strip $a \le \Re u \le b$, and choose $\sigma_2' \ge \max(\sigma_2, b, 1 - a, 2)$ so that $[a, b] \subseteq [1 - \sigma_2',\, \sigma_2']$. Put $L := \sigma_2' - \tfrac{1}{2} > \tfrac{1}{2}$ and $w := u - \tfrac{1}{2}$, turning the strip into $\{w = x + iy : |x| \le L\}$. By~(ii) at $\sigma = \sigma_2'$, we have $|Q(\tfrac{1}{2} \pm L + iy)| \le B$ for some $B > 0$ and all $y \in \mathbb{R}$.
+
+Set $\alpha := \frac{\pi}{4L}$, and for each $\delta > 0$ consider the holomorphic function
+\[
+g_\delta(w) := Q\!\left(\frac{1}{2} + w\right)\exp\!\bigl(-\delta \cos(\alpha w)\bigr) \qquad (|x| \le L).
+\]
+Since $\Re(\cos(\alpha(x + iy))) = \cos(\alpha x)\cosh(\alpha y) \ge \frac{1}{\sqrt{2}}\cosh(\alpha y) > 0$ for $|x| \le L$, we have $|g_\delta(\pm L + iy)| \le B$ on both boundary lines. Inside $|x| \le L$, the order bound $|Q(\tfrac{1}{2}+w)| \ll \exp(|w|^{\rho + 1})$ yields
+\[
+|g_\delta(x + iy)| \le C \exp\!\left((L + |y|)^{\rho+1} - \frac{\delta}{\sqrt{2}}\cosh(\alpha y)\right) \longrightarrow 0
+\]
+uniformly in $|x| \le L$ as $|y| \to \infty$. Applying the maximum modulus principle on $[-L, L] \times [-Y, Y]$ as $Y \to \infty$, we obtain $|g_\delta(w)| \le B$ on $|x| \le L$. Letting $\delta \downarrow 0^+$ gives $|Q(u)| \le B$ on $1 - \sigma_2' \le \Re u \le \sigma_2'$, hence on $a \le \Re u \le b$.
+\end{proof}
+
+\section{Elliptic Curves and Products of Symmetric Powers}\label{sec:elliptic}
+
+For an elliptic curve $E$ over a number field $D$, we write $V_E = H^1_{\mathrm{\acute{e}t}}(E_{\overline{D}}, \overline{\mathbb{Q}}_\ell)$ with geometric Frobenius, and we write $U_E$ for its system of local parameters in unitary normalization. At a good finite place of norm $q$, we divide the two Frobenius eigenvalues by $\sqrt{q}$, so by the Weil pairing we have $\det U_E = 1$ at every place. Since all half-integral shifts that we use below act on local complex parameters, we never need a square root of the cyclotomic character on the Galois group. For a tensor of weight $w$, we write the completed $L$-function in the variable $u = s - w/2$, where we keep all local factors and we place the conductor in the epsilon factor as in \cite[(1.1), p.~4]{Goel2}.
+
+\subsection{The fields and the result}
+
+The cyclic-tower field hierarchy and block-type constraints that we assume below come directly from the permanent potential automorphy and Brauer-induction continuation theorems of \cite{Goel1,Goel2}, since those results supply hypothesis~(H2) of Theorem~\ref{thm:general-engine}. We fix a totally real or CM field $F$, and following \cite[Theorem~G, p.~5]{Goel2} we take:
+\begin{itemize}[leftmargin=*]
+\item a finite (possibly empty) cyclic tower $T/F$, a finite Galois totally real or CM extension $R/F$, an intermediate field $T \subseteq X \subseteq TR$, and a second finite (possibly empty) cyclic tower $Y/X$.
+\item a finite Galois extension $P/Y$ with $YR \subseteq P$ and $P/YR$ abelian, together with a complex representation $\rho$ of $\operatorname{Gal}(P/Y)$.
+\end{itemize}
+Here $Y = F$ is allowed. Over a general field $Y$, the non-CM elliptic curves in Theorem~\ref{thm:elliptic} are base-changed from $F$.
+
+\begin{theorem}\label{thm:elliptic}
+Consider the representation and its unitary local parameters
+\[
+M = \rho \otimes \bigotimes_i \operatorname{Sym}^{m_i} V_{E_i},
+\qquad
+\Phi = \rho \otimes \bigotimes_i \operatorname{Sym}^{m_i} U_{E_i},
+\qquad w = \sum_i m_i,
+\]
+where $m_i \ge 1$ and we identify $\overline{\mathbb{Q}}_\ell \simeq \mathbb{C}$ via $\iota$ for $\rho$. We allow either of the following nonempty lists of elliptic curves over $Y$:
+\begin{enumerate}
+\item Pairwise geometrically nonisogenous non-CM curves (defined over $F$ and base-changed to $Y$), provided the exponent list partitions into at most two blocks, each a singleton of any degree, a pair $(1,1)$, or a pair $(1,2)$ in either order.
+\item Any single curve or any pair of curves (with non-CM factors base-changed from $F$), with arbitrary positive exponents, including complex multiplication and geometric isogenies.
+\end{enumerate}
+Then the completed $L$-function $\Lambda_Y(u, \Phi)$ satisfies the functional equation with its contragredient and the product of its local epsilon factors. It is meromorphic of finite order, holomorphic outside $u = 0, 1$, has pole order $e(M)$ at both $u = 0$ and $u = 1$, and has all its zeros on $\Re u = \tfrac{1}{2}$. In case~(1), we have $e(M) = 0$. For a nonempty list consisting solely of CM curves, the same conclusion holds over any number field $D$, with any finite-image twist and any number of factors.
+\end{theorem}
+
+We separate the local checks at omitted places from the meromorphic continuation. In the proof, we apply Theorem~\ref{thm:general-engine} to $M$ and $M^\vee$ in unitary normalization. Since $\rho$ becomes trivial over a finite extension and each symmetric power is a direct summand of the corresponding tensor power in characteristic zero, we have $M \in \mathcal{C}_w(Y)$ by Definition~\ref{def:chen-class} and $M^\vee \in \mathcal{C}_{-w}(Y)$ with $e(M^\vee) = e(M)$ by Remark~\ref{rem:chen-closure}(2). After we divide by $\Lambda_Y(u)^{e(M)}$, Theorem~\ref{thm:general-engine} tells us that the quotient is entire and is nonzero at $u = 0, 1$. Restoring $\Lambda_Y(u)^{e(M)}$ gives the exact pole orders and places all zeros on $\Re u = \tfrac{1}{2}$.
+
+\subsection{All local factors}
+
+We let $v$ be a finite place of $Y$ with norm $q = \mathrm{N}v$, and we use the $W_{Y_v} \times \mathrm{SL}_2(\mathbb{C})$ convention of \cite[\S2.1, p.~6]{Goel1} and \cite[\S3.1, p.~12]{Goel2}. First we check that the geometric parameter of $U_E$ is tempered. If $E$ has potentially good reduction at $v$, then we have $N = 0$. Over a finite extension where $E$ has good reduction, the normalized Frobenius eigenvalues have modulus $1$, whence the Frobenius-semisimple Weil image is bounded there; since $W_{Y_v}$ is a finite union of cosets, we have boundedness on all of $W_{Y_v}$. If $E$ has potentially multiplicative reduction at $v$, then over a splitting field we get the length-two special parameter from the Tate curve extension. Over $Y_v$, we therefore get a quadratic twist (which may be trivial) where the Weil factor acts by scalars of square $1$ since $\det U_E = 1$. For the geometric comparison and descent of temperedness, we refer to \cite[\S6.3 and Appendix~D.2, pp.~16, 25--26]{Goel1}. Since boundedness of the Weil factor is preserved under restriction, tensor products, symmetric powers, and twists by unitary characters or finite-image representations, we conclude that $\Phi$ itself is tempered.
+
+On a summand $\tau \boxtimes \operatorname{Sym}^{d-1}\mathbb{C}^2$ where $\tau$ is bounded, the Weil--Deligne Frobenius on $\ker N$ acts by $q^{-(d-1)/2}\tau(\operatorname{Frob}_v)$, since the highest weight line spans $\ker N$ and geometric Frobenius acts via $\operatorname{diag}(q^{-1/2}, q^{1/2})$. Passing to inertia invariants only removes eigenvalues. Since we compute this \emph{after} we form the tensor product, we account for any inertia invariants or monodromy kernels that appear in the product. We conclude that
+\[
+\det\!\left(1 - q^{-u}\operatorname{Frob}_v \mid (\ker N)^{I_v}\right)^{-1}
+\]
+is holomorphic and nonzero on $\Re u > 0$, even at omitted places. The same holds for the dual.
+
+At a complex infinite place, the elliptic parameter has characters $(z/|z|)^{\pm 1}$, whereas at a real place it is induced from either one of them. By \cite[\S\S3.1, 3.3, pp.~12--14]{Tate}, bounded archimedean parameters produce products of
+\[
+\Gamma_{\mathbb{R}}(u + \epsilon + it) \quad (\epsilon \in \{0, 1\}),
+\qquad
+\Gamma_{\mathbb{C}}(u + |b|/2 + it) \quad (b \in \mathbb{Z},\; t \in \mathbb{R}).
+\]
+Every factor of this form is holomorphic and nonvanishing on $\Re u > 0$, and the conductor powers are exponential units. The same unit property holds for the local factors that we remove from $\Lambda_Y(u)$.
+
+\subsection{Meromorphic continuation}
+
+\smallskip\noindent\emph{Independent non-CM factors.}
+Since the curves are pairwise geometrically nonisogenous, we have the projective independence of \cite[\S1.2 and Lemma~3.1, pp.~4, 12]{Goel2}. Since simultaneous potential automorphy holds for any fixed finite list of powers, we include all powers up to $2m_i$ for each index that lies in a two-element block, as required in \cite[Theorem~F(2), pp.~4--5]{Goel2}. We use \cite[Theorems~A and~C, pp.~3--4]{Goel1} for the totally real and CM cases, where a non-CM elliptic curve over a CM base is the dimension-one case of \cite[Appendix~D.2, pp.~25--26]{Goel1}. By \cite[Lemma~2.1 and \S6.3, pp.~6, 16]{Goel1}, the strong realizations match both geometric monodromy and semisimple Weil parameters.
+
+From \cite[Theorem~G, p.~5]{Goel2}, we get meromorphic continuation of finite order, the completed functional equation, and holomorphy and nonvanishing on $\Re u \ge 1$ and $\Re u \le 0$. Hence $e(M) = 0$: if $e(M) > 0$, then \cite[Theorem~1.3, p.~2]{Chen26} and our local unit check would force a pole at $u = 1$. From the Brauer identity \cite[(4.4), p.~16 and Appendix~B, pp.~22--23]{Goel2}, we have a signed product
+\[
+\Lambda_Y(u, \Phi) = \prod_j \Lambda_{L_j}(u, \pi_j)^{c_j} \qquad (c_j \in \mathbb{Z})
+\]
+for the single completed function with its actual epsilon factor. By Theorem~\ref{thm:general-engine}, we rule out all interior poles that come from negative exponents $c_j$. Below, we also use \cite[Theorem~G]{Goel2} with an extra unitary Hecke character on the field of evaluation.
+
+\begin{lemma}\label{lem:artin-hecke}
+Over any number field $D$, let $\rho$ be a finite-image Artin representation and let $\xi$ be a unitary Hecke character. Then the completed $L$-function of $\rho \otimes \xi$ is meromorphic of finite order, satisfies the functional equation for its dual, and has the standard local factors at all places, including ramified ones.
+\end{lemma}
+
+\begin{proof}
+Since $\rho \otimes \xi$ defines a representation of the global Weil group, we get meromorphy and the functional equation from \cite[Theorem~(3.5.3), p.~16]{Tate}. Once we apply Brauer induction to $\rho$ and tensor each inducing character by $\xi$ composed with the norm, we express $\rho \otimes \xi$ as an integral linear combination of inductions of unitary Hecke characters. From \cite[(2.3.1), (2.3.5), \S3.3, and pp.~16--17]{Tate}, we write the completed $L$-function as a signed product of completed Hecke $L$-functions.
+
+For finite meromorphic order, we let $\chi$ be a unitary Hecke character over an inducing field $L$ of degree $d = [L:\mathbb{Q}]$. In Tate's zeta integral, we take the characteristic function of $\mathcal{O}_{L,v}$ at unramified finite places, and at ramified finite places we take the inverse local character on $\mathcal{O}_{L,v}^\times$ extended by zero. At infinity, we choose the minimal polynomial times a Gaussian that cancels the angular character: we take $x^a e^{-\pi x^2}$ ($a \in \{0,1\}$) at real places, and we take $\bar{z}^b e^{-2\pi |z|^2}$ ($b \ge 0$) or $z^{-b} e^{-2\pi |z|^2}$ ($b < 0$) at complex places. From radial integration and the local geometric series, we get the completed Hecke function up to a nonzero constant and a conductor exponential.
+
+We write $t$ for the idelic norm and split the integral at $t = 1$ as in \cite[pp.~15--16]{Tate}. On $t < 1$, we apply Poisson summation to $\sum_{\lambda \in L} f(\lambda x)$, whose transform is $t^{-1}\sum_{\lambda \in L} \widehat{f}(\lambda/x)$, and invert $x$. From the zero terms we get at most two simple poles, since $\chi$ integrates to zero on the compact norm-one idele class group unless $\chi$ is an imaginary norm power. Both remaining integrals run over $t \ge 1$ with weights of moduli $t^{\Re u}$ and $t^{1-\Re u}$ against $dt/t$ and the norm-one measure, and their nonzero theta sums satisfy
+\[
+\sum_{\lambda \in L^\times} |f(\lambda x)| \ll \exp(-c t^{2/d})
+\]
+for some constant $c > 0$. Indeed, if we choose compact representatives of the norm-one classes and scale the infinite coordinates by $t^{1/d}$, then we confine $\lambda$ to a fixed fractional ideal and we get a uniform positive lower bound on the quadratic Gaussian exponent at infinity. After we clear the two possible poles, we bound the maximum modulus on $|u| \le r$ from the Gamma integral by $\exp(O((1+r)\log(2+r)))$. Each factor therefore has order at most $1$. Hence the finite signed product has finite meromorphic order.
+\end{proof}
+
+\smallskip\noindent\emph{Induction conventions.}
+If a local family is induced from a finite extension $L/Y$, then its completed $L$-function agrees with the completed function over $L$. At each place $v$ of $Y$, we sum the local inductions over all $w \mid v$. On the inertia invariants of the monodromy kernel, induction cycles $f_{w/v}$ copies whose return map is the upstairs Frobenius. Since $q_v^{f_{w/v}} = q_w$, we recover the exact local determinant even when $v$ ramifies. We have the same induction law for the archimedean factors. If we choose trace-compatible additive characters and self-dual measures, then the product of the local induction constants is equal to $1$, and the monodromy determinant satisfies the same cycle identity. We refer to \cite[(3.4.8), p.~15]{Tate} and \cite[Appendix~B, pp.~22--23]{Goel2}, where these identities hold term by term regardless of signs in a Brauer decomposition.
+
+\smallskip\noindent\emph{Complex multiplication.}
+We assume that $E/Y$ has CM by an imaginary quadratic field $J$, and we set $L = YJ$. On invariant differentials, the endomorphism action embeds $J$ equivariantly and faithfully into $\overline{Y}$ in characteristic zero. Hence $L$ is the endomorphism field. Over $L$, we have two eigenspaces that give unitary Hecke parameters $\psi$ and $\psi^{-1}$. From \cite[\S7, Theorems~10 and~11, pp.~511--512]{ST}, we get the idele character and its $\ell$-adic realization on the Tate module at all ideles. Once we pass to the dual $H^1$ with geometric Frobenius, we preserve both eigenvalues. At any finite place, if we pick $\ell$ distinct from the residue characteristic, then the auxiliary correction in Theorem~11(i) is trivial on local ideles, whence the match includes inertia. On the tangent line, the algebraic part in Theorem~10 is the norm to $J$ (or its conjugate). After normalization we get angular exponents $\pm 1$, whereas at a real place of $Y$ the two lines swap and yield the induced real Weil parameter.
+
+If $L = Y$, then we have $\operatorname{Sym}^m U_E \simeq \bigoplus_{j=0}^m \psi^{m-2j}$. If $L \ne Y$, then we write $\eta = \eta_{L/Y}$ for the quadratic character of $L/Y$, and at all places we have
+\begin{equation}\label{eq:cm-sym}
+\operatorname{Sym}^m U_E \simeq
+\bigoplus_{0 \le j < m/2} \operatorname{Ind}_L^Y \psi^{m-2j}
+\;\oplus\;
+\begin{cases}
+\eta^{m/2}, & m \text{ even},\\
+0, & m \text{ odd},
+\end{cases}
+\end{equation}
+where induction sums over places above a split place. Since an exchanging element acts on the two basis lines by an antidiagonal matrix of determinant $1$, its antidiagonal product is $-1$, and thus it acts on the central monomial by $(-1)^{m/2}$. Equivalently, we can perform this decomposition on the algebraic representations before normalization, while we carry determinant powers through the tensor products.
+
+Since every nonzero power $\psi^{m-2j}$ keeps a nontrivial infinity type after any finite extension, no finite twist creates a trivial summand there. Hence for a single CM curve, we have $e(M) = 0$ when $m$ is odd, whereas when $m = 2h$ is even we have
+\[
+e(M) = \dim \operatorname{Hom}_{\Gamma_Y}(\eta^h, \rho),
+\qquad \text{with } \eta = 1 \text{ if } L = Y.
+\]
+For the untwisted curve ($\rho = 1$), we have
+\[
+e(M) = \begin{cases}
+1, & \text{if $L = Y$ and $2 \mid m$, or if $L \ne Y$ and $4 \mid m$},\\
+0, & \text{otherwise}.
+\end{cases}
+\]
+We next take a product of CM powers over any number field $D$. We distribute~\eqref{eq:cm-sym} and apply the tensor projection formula. Over the product of coset spaces, the tensor product of two induced characters splits along diagonal orbits, where each stabilizer is the intersection of conjugate stabilizers and carries the product of the restricted characters. If we iterate this step, we arrive at inductions from composita where $\rho$ is restricted to each inducing field. From Lemma~\ref{lem:artin-hecke} and induction, we prove meromorphic continuation and the functional equation.
+
+In even weight, we apply Frobenius reciprocity and find that the pole contribution of each orbit is the multiplicity of the inverse normalized character in the restricted representation $\rho$. Only characters that have trivial infinity type contribute, and by ray class finiteness those characters have finite order. In this way we account for all cancellations of opposite infinity types across distinct CM factors.
+
+\smallskip\noindent\emph{Geometrically isogenous non-CM curves.}
+We let $\delta$ be the quadratic sign character on the rank-one module $\operatorname{Hom}_{\overline{Y}}(E_1, E_2)$. Since a generator intertwines the two representations up to $\delta$, we have $U_{E_2} \simeq U_{E_1} \otimes \delta$ compatibly with local monodromy and archimedean Hodge structures. From Clebsch--Gordan and $\det U_{E_1} = 1$, we decompose the tensor product as
+\[
+\operatorname{Sym}^m U_{E_1} \otimes \operatorname{Sym}^n U_{E_2} \otimes \rho
+\simeq \bigoplus_{j=0}^{\min(m,n)} \operatorname{Sym}^{m+n-2j} U_{E_1} \otimes \rho \otimes \delta^n.
+\]
+For positive exponents, we adjoin the quadratic field cut out by $\delta$ to $P$ so that the extension over $YR$ stays abelian, and we apply \cite[Theorem~G, p.~5]{Goel2}. Only when $m = n$ do we get a degree-zero summand $\overline{\mathbb{Q}}_\ell(-m) \otimes \rho \otimes \delta^m$ in weight $2m$, which we handle by Lemma~\ref{lem:artin-hecke} with trivial Hecke character. Thus we have $e(M) = \dim (\rho \otimes \delta^n)^{\Gamma_Y}$ if $m = n$, and $e(M) = 0$ if $m \ne n$.
+
+\smallskip\noindent\emph{A non-CM curve and a CM curve.}
+We substitute~\eqref{eq:cm-sym} for the CM factor over $Y$ or $L = YJ$. From the projection formula, each induced summand is the induction of the non-CM symmetric power restricted to $L$, twisted by $\rho|_{\Gamma_L}$ and the matching unitary Hecke character. We apply \cite[Theorem~G, p.~5]{Goel2} over $L$ (where we extend the outer cyclic tower by at most a quadratic step, keeping $PL/LR$ abelian), or directly over $Y$ for a character on $Y$. In both cases, we get meromorphic continuation of finite order, a completed functional equation, and a unit at $u = 1$. Hence $e(M) = 0$. Applying Theorem~\ref{thm:general-engine} to $M \in \mathcal{C}_w(Y)$ with $t_0 = 0$ completes the proof of Theorem~\ref{thm:elliptic}. In the original variable $s = u + w/2$, the endpoints are $w/2$ and $1 + w/2$, and the critical line is $\Re s = (w + 1)/2$.
+
+\section[All Character Twists and Strong Artin Reciprocity over Imaginary Quadratic Fields]{All Character Twists and Strong Artin Reciprocity\protect\\* over Imaginary Quadratic Fields}\label{sec:artin}
+
+We let $K$ be an imaginary quadratic field, and we normalize $|\cdot|_{\mathbb{A}_K}$ so that it takes the value $q_v^{-1}$ on a finite uniformizer $\varpi_v$ and $|z|^2$ at the unique complex place; thus the unramified Euler parameter of a Hecke character $\chi$ is $\chi_v(\varpi_v)$. We factor every unitary Hecke character of $K$ uniquely as
+\begin{equation}\label{eq:hecke-decomp}
+\chi = \chi_0 |\cdot|_{\mathbb{A}_K}^{it}, \qquad
+\chi_{0,\infty}(z) = \tau(z)^{-d} |z|^d, \qquad
+t \in \mathbb{R}, \quad d \in \mathbb{Z}_{\ge 0},
+\end{equation}
+where $\tau$ is the identity or complex conjugation (and the choice of $\tau$ does not matter when $d = 0$). Since $K$ has a single infinite place, once we factor out one norm phase we are left with an integral angular exponent, and in unitary normalization $u$ shifts to $u + it$.
+
+\subsection{An elliptic realization of the angular character}
+
+Over an imaginary quadratic field $K$, the $\mathrm{GL}_2$ and $\mathrm{GL}_3$ converse theorems need twists by all unitary Hecke characters $\chi = \chi_0 |\cdot|_{\mathbb{A}_K}^{it}$. We place the angular factor $\chi_0$ inside Chen's class $\mathcal{C}_d(K)$ by building a CM elliptic curve $E_0$ over the Hilbert class field $H$ of $K$. Since its $\ell$-adic cohomology gives us a character of angular weight $1$, we match $\chi_0$ with its $d$-th tensor power up to a finite-order ray class character that becomes trivial over a finite extension of $H$.
+
+\begin{lemma}\label{lem:angular}
+Fix $\iota:\overline{\mathbb{Q}}_\ell \simeq \mathbb{C}$. There is a continuous one-dimensional $\overline{\mathbb{Q}}_\ell$-representation $W$ of $\Gamma_K$ of weight $d$ satisfying
+\[
+\iota W(\operatorname{Frob}_v^{\mathrm{geom}}) = q_v^{d/2}\,\chi_{0,v}(\varpi_v)
+\]
+outside a finite set of places. Over a finite extension of $K$, $W$ is a direct summand of $H^1_{\mathrm{\acute{e}t}}(E_{0,\overline{K}}, \overline{\mathbb{Q}}_\ell)^{\otimes d}$ for a CM elliptic curve $E_0$ (taking the empty tensor when $d = 0$).
+\end{lemma}
+
+\begin{proof}
+We set $\xi := \chi_0 |\cdot|_{\mathbb{A}_K}^{-d/2}$. Its infinite component is $\tau(z)^{-d}$, so on $K^\times$ its finite component satisfies $\xi_f(b) = \tau(b)^d$. Since $\xi_f$ is continuous on the profinite group of finite integral units and the circle has no small subgroups, its image there is a finite subgroup of the circle, so $\xi_f$ has open kernel on finite integral units. Since the ideal class group is finite, every finite idele $a$ has a positive power that lies in $K^\times$ times the integral units, and thus $\xi_f(a)$ is algebraic. We let $\tau_\ell : K \otimes \mathbb{Q}_\ell \to \overline{\mathbb{Q}}_\ell$ extend $\iota^{-1}\tau$ and define
+\[
+a \longmapsto \iota^{-1}\bigl(\xi_f(a)\bigr)\,\tau_\ell(a_\ell)^{-d}.
+\]
+Since $\xi_f$ is locally constant, this map is continuous; it is trivial on $K^\times$ and hence on its closure in $\mathbb{A}_{K,f}^\times$. Global reciprocity sends uniformizers to geometric Frobenius, so we get a character $W$ that matches $q_v^{d/2}\chi_{0,v}(\varpi_v)$ at every place $v \nmid \ell$ where $\chi_0$ is unramified.
+
+We let $H$ be the Hilbert class field of $K$. We build an elliptic curve $E_0/H$ with CM by $\mathcal{O}_K$ whose endomorphisms are all defined over $H$. The complex torus $\mathbb{C}/\mathcal{O}_K$ has an algebraic model by \cite[Corollary~7.10]{MilneCM}, and in the main theorem of complex multiplication \cite[Theorem~9.10]{MilneCM} its reflex field is $K$ with the identity reflex norm. By class field theory, any automorphism that fixes $H$ restricts to $K^{\mathrm{ab}}$ via a finite integral unit idele, so the resulting quasi-isogeny to its conjugate identifies full integral Tate lattices at every prime. It is therefore an isomorphism: if we clear denominators by $N$, then we kill the $N$-torsion, so both the map and its inverse factor through $[N]$. Hence $j(E_0) \in H$. Choosing a model over $H$ via \cite[Proposition~7.11]{MilneCM}, we get $E_0/H$ with all endomorphisms defined over $H$.
+
+We fix the CM action on the tangent space to be $K \subset H$. In \cite[\S7, Theorems~10--11, pp.~511--512]{ST}, we have determinant $N_{H/K}$ on this one-dimensional $H$-space, and the character $\epsilon$ has open kernel, takes values in $K^\times$, and satisfies $\epsilon(b) = N_{H/K} b$ on $H^\times$. Hence
+\[
+\psi_{\mathrm{fin}}(a) := \frac{\xi_f(N_{H/K} a)}{\tau(\epsilon(a))^d} \qquad (a \in \mathbb{A}_{H,f}^\times)
+\]
+is trivial on $H^\times$ and has open kernel on integral units (while $\epsilon$ is trivial at the connected infinite places); thus $\psi_{\mathrm{fin}}$ factors through a finite ray class group and has finite image. In \cite{ST}, arithmetic reciprocity on the covariant Tate module yields $\tau_\ell(\epsilon(a))\tau_\ell(N_{H/K} a_\ell)^{-1}$ on its $\tau_\ell$-line. Once we dualize to $H^1$ and switch from arithmetic to geometric reciprocity, those two signs cancel. Hence on $\Gamma_H$ we get the finite-index comparison
+\[
+W|_{\Gamma_H} \simeq \bigl(H^1_{\mathrm{\acute{e}t}}(E_{0,\overline{K}}, \overline{\mathbb{Q}}_\ell)_{\tau_\ell}\bigr)^{\otimes d} \otimes \iota^{-1}\psi_{\mathrm{fin}},
+\]
+where $\tau_\ell$ selects the cohomology line that is attached to $\tau$. We pass to a finite extension of $H$ that kills $\psi_{\mathrm{fin}}$. This proves the lemma for every class number.
+\end{proof}
+
+\subsection{The twisted functions}
+
+We let $B$ be either a finite-dimensional complex Artin representation over $K$ or a positive symmetric power of the normalized local parameters of an elliptic curve over $K$. We let $V$ be the matching unnormalized $\ell$-adic Galois system of weight $b$, so that $b = 0$ in the Artin case and $b = m$ for a symmetric power of degree $m \ge 1$ (where we realize finite representations over $\overline{\mathbb{Q}}_\ell$ via $\iota$ at geometric Frobenius). We set $M := V \otimes W$ and $w := b + d$, where $W$ is the character from Lemma~\ref{lem:angular}, and we write $e := e(M)$ as in~\eqref{eq:eM-def}.
+
+\begin{theorem}\label{thm:unitarytwists}
+For every unitary Hecke character $\chi = \chi_0 |\cdot|_{\mathbb{A}_K}^{it}$ of an imaginary quadratic field $K$, the completed $L$-function of $B \otimes \chi$ satisfies the standard functional equation with its dual, all its zeros lie on $\Re u = \tfrac{1}{2}$, its only possible poles are at $u = -it$ and $u = 1 - it$ (each of exact order $e$), and it is bounded on every vertical strip of finite width outside fixed neighborhoods of these poles.
+\end{theorem}
+
+\begin{proof}
+Over a common finite extension of $K$, we use Lemma~\ref{lem:angular}, the symmetric projector, and trivialization of finite images to place $M$ in $\mathcal{C}_w(K)$ (Definition~\ref{def:chen-class}). Away from $\ell$ and the ramification of $\chi_0$, the normalized parameters of $M$ agree with those of $B \otimes \chi_0$. For the dual data, we use $\chi_0^{-1}$ and $B^\vee$, and the dual representation $M^\vee$ lies in $\mathcal{C}_{-w}(K)$ with the same invariant multiplicity $e$ by Remark~\ref{rem:chen-closure}(2).
+
+We next supply meromorphic continuation and the functional equation in each case. If $B$ is Artin, we invoke Lemma~\ref{lem:artin-hecke}. If $B$ is a non-CM symmetric power, we apply \cite[Theorem~G, p.~5]{Goel2} where all auxiliary fields equal $K$, the finite twist is trivial, and the native unitary Hecke character is $\chi_0$. If $B$ is a CM symmetric power, we multiply every upstairs character in~\eqref{eq:cm-sym} by $\chi_0 \circ N$ via the projection formula to get a product of completed Hecke $L$-functions and their functional equations.
+
+We check the local units at omitted places on $\Re u > 0$. If we twist finite-image parameters by unitary characters, then we keep boundedness and zero monodromy. For elliptic parameters, twisting by a unitary character preserves temperedness even at newly ramified places, since on a special block of length $j$ we still have modulus $q_v^{-(j-1)/2}$ for the Frobenius eigenvalues on the inertia-fixed monodromy kernel. At the complex place, once we remove the norm phase, each angular character of exponent $a$ gives $\Gamma_{\mathbb{C}}(u + |a|/2)$. Hence all omitted local factors for $B \otimes \chi$ and its dual are holomorphic and nonzero on $\Re u > 0$.
+
+We therefore apply Theorem~\ref{thm:general-engine} with $t_0 = t$. After we divide by $\Lambda_K(u + it)^e$, we get an entire function that is nonvanishing off $\Re u = \tfrac{1}{2}$. This proves GRH and the exact pole orders at $-it$ and $1 - it$. Once we clear both poles with
+\[
+Q(u) = (u+it)^e(u-1+it)^e\Lambda_K(u, B\otimes\chi),
+\]
+we apply Lemma~\ref{lem:bv-strips} to the finite-order meromorphic Brauer product for vertical-strip bounds. On any vertical line $\Re u = \sigma \ge 2$, since the Euler product converges absolutely and $\Gamma_{\mathbb{C}}$ decays exponentially by Stirling's formula, we have a uniform bound on $Q(\sigma + iy)$ for $y \in \mathbb{R}$. Since the $\varepsilon$-factor in the functional equation has constant modulus on vertical lines, we get the same bound on $\Re u = 1 - \sigma$.
+
+We also record the exact values of $e$. If $B$ is Artin and $d > 0$, then we have $e = 0$ since a nonzero angular exponent stays nonzero over any finite extension that trivializes $B$; if $d = 0$, then $e$ is the multiplicity of $\chi_0^{-1}$ in $B$. For a positive non-CM symmetric power, we have $e = 0$ by the independent $\mathrm{SU}(2)$ action of \cite[\S\S13--14]{Chen26}. For CM symmetric powers, we find by Frobenius reciprocity that $e$ is the number of one-dimensional terms that are trivialized by $\chi_0$ plus one for each induced term whose upstairs twist is trivial.
+\end{proof}
+
+\subsection{Strong Artin reciprocity}
+
+\begin{theorem}\label{thm:strongartin}
+Every irreducible complex Artin representation $\rho$ of dimension $n = 2$ or $n = 3$ over an imaginary quadratic field $K$ corresponds to a cuspidal automorphic representation of $\mathrm{GL}_n(\mathbb{A}_K)$ matching the local Langlands parameter of $\rho$ at every place of $K$.
+\end{theorem}
+
+\begin{proof}
+We form the global admissible representation $\Pi = \bigotimes'_v \Pi_v$ of $\mathrm{GL}_n(\mathbb{A}_K)$ by choosing $\Pi_v$ at every place $v$ to be the local Langlands correspondent of $\rho|_{W_{K_v}}$ with zero monodromy. Since every local parameter is bounded, each $\Pi_v$ is unitary, tempered, and generic. At a finite place $v$, we may construct $\Pi_v$ as the normalized parabolic induction from the unitary supercuspidals that are attached to the irreducible summands of $\rho|_{W_{K_v}}$:
+\[
+\Pi_v \simeq \operatorname{Ind}_{P_v}^{\mathrm{GL}_n(K_v)} (\sigma_{v,1} \otimes \cdots \otimes \sigma_{v,r}).
+\]
+Since these summands are unlinked length-one segments that have unitary centers, the full induction is irreducible, unitary, tempered, and generic. By \cite[Theorems~1.2 and~14.1]{Scholze} and multiplicativity under tempered induction, $\Pi_v$ is compatible with character twists, contragredients, central characters, and local $L$- and $\varepsilon$-factors.
+
+At the unique complex place, $\rho|_{W_{\mathbb{C}}}$ is trivial on $\mathbb{C}^\times$. Thus $\Pi_\infty$ is the normalized induction from $n$ trivial characters, and its twists have the product of the degree-one local factors. If we fix one nontrivial additive character $\psi$ of $\mathbb{A}_K/K$, then we have
+\[
+L(u, \Pi_v \otimes \chi_v) = L(u, \rho|_{W_{K_v}} \otimes \chi_v),
+\qquad
+\varepsilon(u, \Pi_v \otimes \chi_v, \psi_v) = \varepsilon(u, \rho|_{W_{K_v}} \otimes \chi_v, \psi_v)
+\]
+at every place $v$ and for every character twist $\chi_v$, including ramified places. The central character of $\Pi$ is the Hecke character of $\det\rho$, and almost every $\Pi_v$ is unramified with unitary Satake parameters, so $L(u, \Pi)$ converges absolutely for $\Re u > 1$.
+
+For every unitary Hecke character $\chi$ of $K$, the invariant multiplicity $e$ in Theorem~\ref{thm:unitarytwists} vanishes since tensoring an irreducible representation $\rho$ of dimension $n > 1$ by a one-dimensional character leaves it irreducible; the same is true for $\rho^\vee$. Thus both $\Lambda_K(u, \Pi \otimes \chi)$ and $\Lambda_K(u, \Pi^\vee \otimes \chi^{-1})$ are entire, are bounded in every vertical strip of finite width, and satisfy
+\[
+\Lambda_K(u, \Pi \otimes \chi) = \varepsilon(u, \Pi \otimes \chi)\,\Lambda_K(1 - u, \Pi^\vee \otimes \chi^{-1}).
+\]
+Shifting the conductor exponential between the completion and $\varepsilon(u, \Pi \otimes \chi)$ preserves vertical-strip boundedness. Since any quasicharacter $\chi$ of $\mathbb{A}_K^\times/K^\times$ differs from a unitary Hecke character by a real power of $|\cdot|_{\mathbb{A}_K}$, that factor translates $u$ horizontally and preserves entireness, vertical-strip bounds, and the functional equation.
+
+For $n = 2$, we apply the $\mathrm{GL}_2$ converse theorem \cite[Theorem~1, p.~165]{CPS94}, which needs no twists beyond $\mathrm{GL}_1$. Hence $\Pi$ is a cuspidal automorphic representation of $\mathrm{GL}_2(\mathbb{A}_K)$. For $n = 3$, we apply the $\mathrm{GL}_3$ converse theorem \cite[(13.1), p.~234 and Theorem~13.6, p.~241]{JPSS79} (see also \cite[Theorem~1, p.~121]{CPS02} with $S = \varnothing$), which also needs no twists beyond $\mathrm{GL}_1(\mathbb{A}_K)$. Hence $\Pi$ is a cuspidal automorphic representation of $\mathrm{GL}_3(\mathbb{A}_K)$. In both dimensions, $\Pi$ has local Langlands component $\Pi_v$ at every place $v$ of $K$.
+\end{proof}
+
+\begin{remark}[Scope over $\mathbb{Q}$ and relation to prior work]\label{rem:artin-context}
+Over $\mathbb{Q}$, since every unitary Hecke character is a finite-order character times an imaginary norm power, we can deduce strong Artin reciprocity in dimensions two and three over $\mathbb{Q}$ directly from finite-image Artin holomorphy \cite[Theorem~1.1]{Liu26} (applied to the contragredient so that we align arithmetic and geometric Frobenius) by the same converse theorems. Over an imaginary quadratic field $K$, infinite-order angular Hecke characters are essential new twists. In \cite{OAI030}, the modularity of elliptic curves over imaginary quadratic fields deals with geometric weight-two parameters, not with finite-image Artin representations. Henriksson \cite{Henriksson} proved a conditional unramified permutation criterion for strong Artin reciprocity, whereas T.~Lin \cite{Lin} bounded pole orders for mixed Artin--Hecke twists of $\mathrm{PSL}_2(\mathbb{F}_7)$ over $\mathbb{Q}(i)$ without ruling out poles. In Theorem~\ref{thm:unitarytwists}, we rule out all such poles unconditionally.
+\end{remark}
+
+\section{Discussion}\label{sec:discussion}
+
+We combine the Abel--Laplace pole-exclusion bound of Proposition~\ref{prop:abel-laplace} with permanent potential automorphy \cite{Goel1,Goel2} and CM elliptic realizations to prove Hasse--Weil holomorphy and GRH over totally real, CM, and cyclic-tower base fields, together with $\mathrm{GL}_2$ and $\mathrm{GL}_3$ strong Artin reciprocity over every imaginary quadratic field $K$. In Proposition~\ref{prop:abel-laplace}, we turn Chen's one-sided Fej\'er inequality~\eqref{eq:chen-126} into a uniform upper bound on $\Re(-F_{S_0}'/F_{S_0})$ without an explicit formula. Thus we remove the pole obstruction that signed Brauer induction leaves behind.
+
+Three open directions lie beyond what we prove here. For a non-CM elliptic curve $E$ over a general mixed-signature field $D$ that lies outside the cyclic-tower class of \cite[Theorem~G]{Goel2}, we can apply Theorem~\ref{thm:general-engine} as soon as we have meromorphic continuation and a functional equation for $\Lambda_D(u, \operatorname{Sym}^m U_E)$. For an irreducible Artin representation $\rho$ of dimension $n \ge 4$ over $K$, we need twists by cuspidal representations of $\mathrm{GL}_2(\mathbb{A}_K), \dots, \mathrm{GL}_{n-2}(\mathbb{A}_K)$, which lie beyond the $\mathrm{GL}_1$ characters that we build in Lemma~\ref{lem:angular}. Since Chen's class $\mathcal{C}_w(D)$ in Definition~\ref{def:chen-class} is built from $H^1$ of elliptic curves, for higher-genus abelian varieties $A/D$ we also need an arithmetic intersection bound beyond elliptic curves.
+
+\smallskip\noindent We record these three open problems:\nopagebreak
+
+\begin{openquestion}[General mixed-signature number fields]\label{oq:mixed-signature}
+Does every non-CM elliptic curve $E$ over an arbitrary mixed-signature number field $D$ outside the cyclic-tower class of \cite[Theorem~G]{Goel2} admit a meromorphic continuation and functional equation for $\Lambda_D(u, \operatorname{Sym}^m U_E)$? Establishing those automorphic inputs would combine directly with Theorem~\ref{thm:general-engine} to prove Hasse--Weil holomorphy and GRH over all number fields.
+\end{openquestion}
+
+\begin{openquestion}[Strong Artin reciprocity in dimension $n \ge 4$ over imaginary quadratic fields]\label{oq:gl4-artin}
+Can one prove holomorphy and vertical-strip bounds for Rankin--Selberg twists of four-dimensional Artin representations over $K$ by all cuspidal automorphic representations of $\mathrm{GL}_2(\mathbb{A}_K)$, including non-cohomological Maass forms that lie outside the $\ell$-adic class $\mathcal{C}_w(K)$? Such control would supply the $\mathrm{GL}_2$ twists that the $\mathrm{GL}_4$ converse theorem over $K$ requires.
+\end{openquestion}
+
+\begin{openquestion}[Higher-genus abelian varieties and general motives]\label{oq:higher-genus}
+Does an analogue of Chen's one-sided Fej\'er inequality~\eqref{eq:chen-126} hold for $H^1_{\mathrm{\acute{e}t}}(A_{\overline{D}}, \overline{\mathbb{Q}}_\ell)$ of an abelian variety $A/D$ of dimension $g \ge 2$? Such a bound would let Proposition~\ref{prop:abel-laplace} and Theorem~\ref{thm:general-engine} extend Hasse--Weil holomorphy and GRH to higher-genus curves.
+\end{openquestion}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{OAI386}
+
+\bibitem{Bombieri00}
+E.~Bombieri,
+\emph{Problems of the Millennium: The Riemann Hypothesis},
+Clay Mathematics Institute (2000). \url{https://www.claymath.org/millennium/riemann-hypothesis/}
+
+\bibitem{Chen26}
+W.~Chen,
+\emph{Joint Sato--Tate for elliptic curves over arbitrary number fields},
+December 20, 2026. \url{https://hexagonmath.org/pdf/2612.04779v1}
+
+\bibitem{CPS94}
+J.~W. Cogdell and I.~I. Piatetski-Shapiro,
+\emph{Converse theorems for $\mathrm{GL}_n$},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{79} (1994), 157--214.
+
+\bibitem{CPS02}
+J.~W. Cogdell and I.~I. Piatetski-Shapiro,
+\emph{Converse theorems, functoriality, and applications to number theory},
+in \emph{Proceedings of the International Congress of Mathematicians, Vol.~II (Beijing, 2002)}, Higher Ed.\ Press, Beijing, 2002, 119--128; \url{https://arxiv.org/abs/math/0304230}
+
+\bibitem{Goel1}
+D.~Goel,
+\emph{One universal tower makes elliptic curves and all symmetric powers permanently automorphic},
+December 15, 2026. \url{https://hexagonmath.org/2612.02879} $\cdot$ \href{https://doi.org/10.5281/zenodo.25290703}{doi:10.5281/zenodo.25290703}
+
+\bibitem{Goel2}
+D.~Goel,
+\emph{Joint Sato--Tate law proved for elliptic curve pairs in every CM Frobenius class},
+December 16, 2026. \url{https://hexagonmath.org/2612.02881} $\cdot$ \href{https://doi.org/10.5281/zenodo.25290717}{doi:10.5281/zenodo.25290717}
+
+\bibitem{Henriksson}
+A.~Henriksson,
+\emph{An unramified permutation criterion for strong Artin reciprocity},
+November 26, 2026. \url{https://zenodo.org/records/24562536}
+
+\bibitem{IK04}
+H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory},
+Amer.\ Math.\ Soc.\ Colloq.\ Publ.\ \textbf{53}, American Mathematical Society, Providence, RI, 2004.
+
+\bibitem{JPSS79}
+H.~Jacquet, I.~I. Piatetski-Shapiro, and J.~Shalika,
+\emph{Automorphic forms on $\mathrm{GL}(3)$, II},
+Ann.\ of Math.\ (2) \textbf{109} (1979), 213--258.
+
+\bibitem{Langlands70}
+R.~P. Langlands,
+\emph{Problems in the theory of automorphic forms},
+in \emph{Lectures in Modern Analysis and Applications, III}, Lecture Notes in Math.\ \textbf{170}, Springer, Berlin, 1970, 18--61.
+
+\bibitem{Lin}
+T.~Lin,
+\emph{Proper-subgroup positivity and pole orders for mixed Artin--Hecke twists of $\mathrm{PSL}_2(\mathbb{F}_7)$},
+December 12, 2026. \url{https://zenodo.org/records/25309856}
+
+\bibitem{Liu26}
+B.~Liu,
+\emph{On a complete written proof of Artin's holomorphy conjecture and the extended Riemann hypothesis},
+December 19, 2026. \url{https://hexagonmath.org/pdf/2612.04370v1}
+
+\bibitem{MilneCM}
+J.~S. Milne,
+\emph{Complex Multiplication},
+course notes, version~0.10, July 14, 2020. \url{https://www.jmilne.org/math/CourseNotes/CM.pdf}
+
+\bibitem{OAI030}
+OpenAI,
+\emph{Modularity of elliptic curves over imaginary quadratic fields},
+October 4, 2026. \url{https://github.com/openai/math/blob/main/preprints/Modularity-of-elliptic-curves-over-imaginary-quadratic-fields-October-4-2026/paper.pdf}
+
+\bibitem{OpenAI-ERH}
+OpenAI,
+\emph{The extended Riemann hypothesis for Dedekind zeta functions},
+December 11, 2026. \url{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+
+\bibitem{OAI386-RH}
+OpenAI,
+\emph{The Riemann hypothesis for elliptic curves over $\mathbb{Q}$ and their symmetric powers},
+December 19, 2026. \url{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf}
+
+\bibitem{Scholze}
+P.~Scholze,
+\emph{The local Langlands correspondence for $\mathrm{GL}_n$ over $p$-adic fields},
+Invent.\ Math.\ \textbf{192} (2013), 663--715; numbering as in \url{https://arxiv.org/abs/1010.1540v1}
+
+\bibitem{ST}
+J.-P. Serre and J.~Tate,
+\emph{Good reduction of abelian varieties},
+Ann.\ of Math.\ (2) \textbf{88} (1968), 492--517.
+
+\bibitem{Tate}
+J.~Tate,
+\emph{Number theoretic background},
+in \emph{Automorphic Forms, Representations and $L$-Functions}, Proc.\ Sympos.\ Pure Math.\ \textbf{33}, Part~2 (1979), 3--26.
+
+\bibitem{Wiles00}
+A.~Wiles,
+\emph{The Birch and Swinnerton-Dyer Conjecture},
+Clay Mathematics Institute (2000). \url{https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf}
+
+\end{thebibliography}
+
+\end{document}

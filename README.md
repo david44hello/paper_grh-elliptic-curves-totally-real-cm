@@ -1,11 +1,12 @@
 # Grand Riemann Hypothesis Proven for Elliptic Curves over Totally Real and CM Fields
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (December 20, 2026 UTC; adds Lean 4 formalization companion; mathematics unchanged from `v1`/`v2`)  
-**Preprint:** [Zenodo (`v3`): 10.5281/zenodo.25455602](https://doi.org/10.5281/zenodo.25455602) · [Zenodo (`v2`): 10.5281/zenodo.25454102](https://doi.org/10.5281/zenodo.25454102) · [Zenodo (`v1`): 10.5281/zenodo.25453395](https://doi.org/10.5281/zenodo.25453395) · [Latest version (Zenodo): 10.5281/zenodo.25453394](https://doi.org/10.5281/zenodo.25453394)  
-**GitHub release tag:** [`v3`](https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v3) · **Lean 4 formalization:** [lean/](lean/) · **Cryptographic timestamp proofs:** [timestamps/](https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/main/timestamps)
+**Version:** `v4` (December 21, 2026 UTC; adds live Palomar registration citation for two core conditional analytic statements; mathematics and Lean 4 formalization unchanged from `v3`)  
+**Preprint:** [Zenodo (`v4`): 10.5281/zenodo.25467251](https://doi.org/10.5281/zenodo.25467251) · [Zenodo (`v3`): 10.5281/zenodo.25455602](https://doi.org/10.5281/zenodo.25455602) · [Zenodo (`v2`): 10.5281/zenodo.25454102](https://doi.org/10.5281/zenodo.25454102) · [Zenodo (`v1`): 10.5281/zenodo.25453395](https://doi.org/10.5281/zenodo.25453395) · [Latest version (Zenodo): 10.5281/zenodo.25453394](https://doi.org/10.5281/zenodo.25453394)  
+**Hexagon preprint:** https://hexagonmath.org/2612.05101  
+**GitHub release tag:** [`v4`](https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v4) · **Lean 4 formalization:** [`lean/`](https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v4/lean) · **Cryptographic timestamp proofs:** [`timestamps/`](https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/main/timestamps)
 
-[Read the v3 paper](paper/grh_elliptic_curves_totally_real_cm_v3.pdf) · [v3 LaTeX source](paper/grh_elliptic_curves_totally_real_cm_v3.tex)
+[Read the v4 paper](paper/grh_elliptic_curves_totally_real_cm_v4.pdf) · [v4 LaTeX source](paper/grh_elliptic_curves_totally_real_cm_v4.tex)
 
 ## Overview
 
@@ -13,23 +14,24 @@ We prove the Hasse–Weil holomorphy conjecture and the Grand Riemann Hypothesis
 
 Second, for every imaginary quadratic field `K`, we realize every unitary Hecke character after norm shift via CM elliptic lines inside Chen's arithmetic intersection framework, proving full holomorphy away from shifted invariant poles, vertical-strip boundedness, and the Grand Riemann Hypothesis for all unitary Hecke twists of arbitrary Artin representations and elliptic symmetric powers over `K`. Applying the Jacquet–Piatetski-Shapiro–Shalika and Cogdell–Piatetski-Shapiro `GL₂` and `GL₃` converse theorems yields the strong Artin conjecture (cuspidal automorphy on `GL₂(𝔸_K)` and `GL₃(𝔸_K)`) for every irreducible two- and three-dimensional Artin representation over every imaginary quadratic field `K`. These results are verified in Lean.
 
-## Lean 4 Formalization
+## Lean 4 Verification & Palomar Registration
 
-These results are verified in Lean 4 given the stated hypotheses described next, checked with `lake comparator` using `nanoda 0.4.32` (zero custom axioms; strictly `[propext, Classical.choice, Quot.sound]`). The formalization in [`lean/`](lean/) covers all `14` checked statements (`5` proved unconditionally and `9` proved from explicitly stated external hypotheses in `lean/HasseWeilHolomorphy/Defs/*.lean`), plus `21` supporting consistency declarations. See [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the exact scope and verification instructions.
+- **Full Lean 4 formalization (`v4`, identical to `v3`, 14 main targets):** [`lean/`](https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v4/lean) — verified in Lean 4 given the stated explicit typed hypotheses, checked with `lake comparator` using `nanoda` 0.4.32, zero custom axioms (strictly `[propext, Classical.choice, Quot.sound]`). The formalization covers all `14` checked statements (`5` proved unconditionally and `9` proved from explicitly stated external hypotheses in `lean/HasseWeilHolomorphy/Defs/*.lean`), plus `21` supporting consistency declarations. See [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the exact scope and verification instructions.
+- **Palomar registration (`v3.01`, two core conditional analytic statements):** [PALOMAR-2026-12-20-000161 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000161&version=1) on [`v3.01/lean`](https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v3.01/lean) — covers **only Theorem 2.5(a)–(b) under its stated analytic hypotheses** (excluding arithmetic realizations, cited analytic inputs, and unconditional elliptic-curve and strong Artin applications).
 
 ## Repository Contents
 
-- `paper/grh_elliptic_curves_totally_real_cm_v3.pdf` — Preprint PDF (`v3`, 16 pages, US Letter; MD5 `20d1ab52af8d53d993ef9b1a2a57e590`)
-- `paper/grh_elliptic_curves_totally_real_cm_v3.tex` — Complete standalone LaTeX source (`amsart`; MD5 `a4e36e550d0d7d89a64446caac807bc2`)
-- `lean/` — Verified Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization and `lake comparator` challenge (`nanoda 0.4.32`)
+- `paper/grh_elliptic_curves_totally_real_cm_v4.pdf` — Preprint PDF (`v4`, 16 pages, US Letter; MD5 `307ca5a72f97d943c0b10f6e96becae0`)
+- `paper/grh_elliptic_curves_totally_real_cm_v4.tex` — Complete standalone LaTeX source (`amsart`; MD5 `c5dff7cf39a556c64b134f17b1aa7c62`)
+- `lean/` — Verified Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization and `lake comparator` challenge (`nanoda 0.4.32`, byte-identical to `v3`)
 - `timestamps/` — Cryptographic timestamp proof bundles (RFC 3161 + OpenTimestamps)
 - `CITATION.cff` — Citation metadata
-- `SHA256SUMS` — SHA-256 checksums for the `v3` release files
+- `SHA256SUMS` — SHA-256 checksums for the `v4` release files
 
 ## Rights & Licensing
 
-- **Manuscript and LaTeX source (`paper/`):** Copyright © Dave Goel 2026–now. All rights reserved.
-- **Lean 4 formalization companion (`lean/`) and repository metadata/documentation:** Copyright © Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).
+- **Manuscript and LaTeX source (`paper/grh_elliptic_curves_totally_real_cm_v4.pdf` and `paper/grh_elliptic_curves_totally_real_cm_v4.tex`):** Copyright © Dave Goel 2026. All rights reserved.
+- **Lean 4 formalization companion (`lean/`) and repository metadata/documentation:** Copyright © Dave Goel 2026. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

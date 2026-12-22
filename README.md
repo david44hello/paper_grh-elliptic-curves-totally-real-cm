@@ -2,24 +2,28 @@
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
 
-**Preprint (v8, 19 pages):** [grh_elliptic_curves_totally_real_cm_v8.pdf](paper/grh_elliptic_curves_totally_real_cm_v8.pdf) · [grh_elliptic_curves_totally_real_cm_v8.tex](paper/grh_elliptic_curves_totally_real_cm_v8.tex)
-**Zenodo DOI (latest):** https://doi.org/10.5281/zenodo.25453394 (v8: https://doi.org/10.5281/zenodo.25523903 ; v7: https://doi.org/10.5281/zenodo.25522275 ; v6: https://doi.org/10.5281/zenodo.25486802 ; v5: https://doi.org/10.5281/zenodo.25469082 ; v4: https://doi.org/10.5281/zenodo.25467251 ; v3: https://doi.org/10.5281/zenodo.25455602 ; v1: https://doi.org/10.5281/zenodo.25453395 )
-**Hexagon preprint:** https://hexagonmath.org/2612.05101
-**MathPreprints master record:** https://mathpreprints.org/AUEZH.PCPIE
-**Timestamp proofs:** [`timestamps/`](https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/main/timestamps)
+- **Master record (MathPreprints):** https://mathpreprints.org/AUEZH.PCPIE
+- **Current public version:** v9 (December 22, 2026; original v1: December 20, 2026)
+- **Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25453394
+- **Zenodo v9 DOI:** https://doi.org/10.5281/zenodo.25544850
+- **Hexagon:** https://hexagonmath.org/2612.05101
+- **Cryptographic timestamp proofs:** https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/main/timestamps
+
+[Read the `v9` paper](paper/grh_elliptic_curves_totally_real_cm_v9.pdf) · [`v9` LaTeX source](paper/grh_elliptic_curves_totally_real_cm_v9.tex)
 
 ## Abstract
 
-Over number fields other than $\mathbb{Q}$, Hasse–Weil holomorphy and the Grand Riemann Hypothesis for elliptic curves and their symmetric powers have remained open. We prove both conjectures for every elliptic curve, symmetric power, and admissible multi-curve tensor product over a totally real or complex-multiplication (CM) field, and over cyclic-tower and mixed-signature fields (with non-CM curves base-changed from a totally real or CM subfield) with finite Artin twists. We also cover all CM curves, arbitrary CM products over any number field, and isogenous or mixed pairs, where we fix exact endpoint pole orders from Galois invariants. Over every imaginary quadratic field, we realize all unitary Hecke characters through CM elliptic lines and prove holomorphy away from shifted poles, vertical-strip bounds, and the Grand Riemann Hypothesis for all unitary Hecke twists of Artin representations and elliptic symmetric powers. From the $`\mathrm{GL}_2`$ and $`\mathrm{GL}_3`$ converse theorems, we prove the strong Artin conjecture in dimensions two and three over every imaginary quadratic field.
+Over number fields other than Q, Hasse-Weil holomorphy and the Grand Riemann Hypothesis for elliptic curves and their symmetric powers have remained open. We prove both conjectures for every elliptic curve, symmetric power, and admissible multi-curve tensor product over a totally real or complex-multiplication (CM) field, and over cyclic-tower and mixed-signature fields (with non-CM curves base-changed from a totally real or CM subfield) with finite Artin twists. We also cover all CM curves, arbitrary CM products over any number field, and isogenous or mixed pairs, where we fix exact endpoint pole orders from Galois invariants. Over every imaginary quadratic field, we realize all unitary Hecke characters through CM elliptic lines and prove holomorphy away from shifted poles, vertical-strip bounds, and the Grand Riemann Hypothesis for all unitary Hecke twists of Artin representations and elliptic symmetric powers. From the GL_2 and GL_3 converse theorems, we prove the strong Artin conjecture in dimensions two and three over every imaginary quadratic field.
 
-## Lean 4 Verification & Palomar Registration
+## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v8/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry PALOMAR-2026-12-20-000161 v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000161&version=1 registers 2 selected statements, the two analytic implications of Theorem 2.5(a)–(b), on tag https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v3.01/lean ). 5 of 14 checked statements are proved unconditionally (Lemma 2.6, Section 3.2 local factor unit checks, Section 3.3 CM multiplicity and isogenous Clebsch–Gordan classifications, and Section 4.3 irreducible Artin invariant vanishing), and 9 (Lemma 2.3, Proposition 2.4, Theorem 2.5(a)–(b), Theorem 3.1, Lemma 3.2, Lemma 4.1, Theorem 4.2, and Theorem 4.3) are proved conditionally from explicit theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem 2.5(a)–(b) (the only results registered on Palomar) assume Chen's estimates, completed zeta properties, the stated factorizations and functional equation, the paper's deduction of zeta nonvanishing off the critical line away from the poles, and its finite Euler-factor identities for the representation and its dual; the remaining GitHub deductions also assume cited results (OpenAI-ERH, Liu, Goel, Tate, Serre–Tate, Milne, Scholze, Cogdell–Piatetski-Shapiro, and Jacquet–Piatetski-Shapiro–Shalika), standard facts, and intermediate arguments of this paper (including the theta estimate and the constructions linking elliptic products, twists, and the Artin candidate to their analytic data), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The actual arithmetic applications are not formalized in Lean as stated.
+Lean 4 source: https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v9/lean (checked with lake comparator using nanoda 0.4.32; Palomar entry PALOMAR-2026-12-20-000161 v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000161&version=1 registers 2 selected statements, the two analytic implications of Theorem 2.5(a)-(b), on tag https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v3.01/lean ). Of 14 checked statements, five prove analytic or algebraic subresults without cited inputs, and nine prove conditional deductions from explicit theorem inputs (not formalized in Lean, and not custom Lean axioms); these include selected parts of Lemmas 2.3, 3.2, and 4.1 and numerical multiplicity checks in Section 3.3. Theorem 2.5(a)-(b) (the only results registered on Palomar) assume Chen's estimates, exponential-series identities, half-plane holomorphy and nonvanishing for both sides, completed zeta properties, the stated factorizations and functional equation, the paper's deduction of zeta nonvanishing off the critical line away from the poles, and its finite Euler-factor identities for the representation and its dual (with unitary omitted-place eigenvalues and q >= 2); the remaining GitHub deductions also assume cited results (OpenAI-ERH, Liu, Goel, Tate, Serre-Tate, Milne, Scholze, Cogdell-Piatetski-Shapiro, and Jacquet-Piatetski-Shapiro-Shalika), standard facts, and intermediate arguments of this paper (including the theta estimate and the constructions linking elliptic products, twists, and the Artin candidate to their analytic data), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The actual arithmetic applications are not formalized in Lean as stated.
 
-## Rights
+## License
 
-- **Manuscript (`grh_elliptic_curves_totally_real_cm_v8.pdf` and LaTeX source):** All rights reserved.
-- **Lean 4 formalization (`lean/`):** Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+- Manuscript (`paper/`): All rights reserved.
+- Lean 4 formalization (`lean/`): Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

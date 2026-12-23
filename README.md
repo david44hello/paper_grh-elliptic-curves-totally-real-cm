@@ -3,13 +3,13 @@
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
 
 - **Master record (MathPreprints):** https://mathpreprints.org/AUEZH.PCPIE
-- **Current public version:** v9 (December 22, 2026; original v1: December 20, 2026)
+- **Current public version:** v10 (original v1: December 20, 2026)
 - **Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25453394
-- **Zenodo v9 DOI:** https://doi.org/10.5281/zenodo.25544850
+- **Zenodo v10 DOI:** https://doi.org/10.5281/zenodo.25581731
 - **Hexagon:** https://hexagonmath.org/2612.05101
 - **Cryptographic timestamp proofs:** https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/main/timestamps
 
-[Read the `v9` paper](paper/grh_elliptic_curves_totally_real_cm_v9.pdf) · [`v9` LaTeX source](paper/grh_elliptic_curves_totally_real_cm_v9.tex)
+[Read the `v10` paper](paper/grh_elliptic_curves_totally_real_cm_v10.pdf) · [`v10` LaTeX source](paper/grh_elliptic_curves_totally_real_cm_v10.tex)
 
 ## Abstract
 
@@ -17,7 +17,7 @@ Over number fields other than Q, Hasse-Weil holomorphy and the Grand Riemann Hyp
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v9/lean (checked with lake comparator using nanoda 0.4.32; Palomar entry PALOMAR-2026-12-20-000161 v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000161&version=1 registers 2 selected statements, the two analytic implications of Theorem 2.5(a)-(b), on tag https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v3.01/lean ). Of 14 checked statements, five prove analytic or algebraic subresults without cited inputs, and nine prove conditional deductions from explicit theorem inputs (not formalized in Lean, and not custom Lean axioms); these include selected parts of Lemmas 2.3, 3.2, and 4.1 and numerical multiplicity checks in Section 3.3. Theorem 2.5(a)-(b) (the only results registered on Palomar) assume Chen's estimates, exponential-series identities, half-plane holomorphy and nonvanishing for both sides, completed zeta properties, the stated factorizations and functional equation, the paper's deduction of zeta nonvanishing off the critical line away from the poles, and its finite Euler-factor identities for the representation and its dual (with unitary omitted-place eigenvalues and q >= 2); the remaining GitHub deductions also assume cited results (OpenAI-ERH, Liu, Goel, Tate, Serre-Tate, Milne, Scholze, Cogdell-Piatetski-Shapiro, and Jacquet-Piatetski-Shapiro-Shalika), standard facts, and intermediate arguments of this paper (including the theta estimate and the constructions linking elliptic products, twists, and the Artin candidate to their analytic data), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The actual arithmetic applications are not formalized in Lean as stated.
+Lean 4 source: https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v9/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-12-20-000161` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000161&version=1 registers 2 selected statements, the two analytic implications of parts a and b of Theorem 2.5, on tag https://github.com/david44hello/paper_grh-elliptic-curves-totally-real-cm/tree/v3.01/lean ). 5 of 14 checked statements are proved unconditionally (Lemma 2.6, the local-factor unit property, the CM multiplicity formulas and numerical Clebsch–Gordan check in Section 3.3, and irreducible-character eigenspace vanishing), and 9 (the conditional deductions for Lemma 2.3, Proposition 2.4, parts a and b of Theorem 2.5, Lemma 3.2, Theorem 3.1, Lemma 4.1, and Theorems 4.2 and 4.3) are proved from Chen's estimates, exponential-series identities, half-plane holomorphy and nonvanishing for both sides, completed zeta properties, the stated factorizations and functional equation, the paper's deduction of zeta nonvanishing off the critical line away from the poles, finite Euler-factor identities for the representation and its dual with unitary omitted-place eigenvalues and q >= 2, cited results of OpenAI-ERH, Liu, Goel, Tate, Serre–Tate, Milne, Scholze, Cogdell–Piatetski-Shapiro, and Jacquet–Piatetski-Shapiro–Shalika, standard facts, and intermediate arguments of this paper including the theta estimate and the constructions linking elliptic products, twists, and the Artin candidate to their analytic data, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The actual arithmetic applications are not formalized as stated.
 
 ## License
 

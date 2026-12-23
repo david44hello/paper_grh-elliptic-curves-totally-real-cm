@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 21:40:15 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 0d23db2487c69cf8fd8aa32c446b463d0191d3c65382a1a156a04110e840f89e
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 21:40:13 UTC (signed by DigiCert, serial 0x964F9B34E4E24BF989D4698AFA16A032; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 21:40 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981353 at 2026-12-23 21:57:06 UTC (block hash 0000000000000000000185df2732cf34f70d4a450a33853aafac972bc1ef0960; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 0d23db2487c69cf8fd8aa32c446b463d0191d3c65382a1a156a04110e840f89e) at 2026-12-23 21:40:13 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): grh_elliptic_curves_totally_real_cm_v10_frozen.pdf.tsr certifies grh_elliptic_curves_totally_real_cm_v10_frozen.pdf (SHA-256 6d7211023d9c240c50ae6d0acb62aed4bf3551232790ee2d65efaa1d34b341ca) at 2026-12-23 21:40:13 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 0d23db2487c69cf8fd8aa32c446b463d0191d3c65382a1a156a04110e840f89e) — Pending Bitcoin confirmation — submitted 2026-12-23 21:40 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): grh_elliptic_curves_totally_real_cm_v10_frozen.pdf.ots certifies grh_elliptic_curves_totally_real_cm_v10_frozen.pdf (SHA-256 6d7211023d9c240c50ae6d0acb62aed4bf3551232790ee2d65efaa1d34b341ca) — Pending Bitcoin confirmation — submitted 2026-12-23 21:40 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 0d23db2487c69cf8fd8aa32c446b463d0191d3c65382a1a156a04110e840f89e) — Confirmed in Bitcoin block #981353 at 2026-12-23 21:57:06 UTC (block 0000000000000000000185df2732cf34f70d4a450a33853aafac972bc1ef0960).
+- OpenTimestamps (.ots): grh_elliptic_curves_totally_real_cm_v10_frozen.pdf.ots certifies grh_elliptic_curves_totally_real_cm_v10_frozen.pdf (SHA-256 6d7211023d9c240c50ae6d0acb62aed4bf3551232790ee2d65efaa1d34b341ca) — Confirmed in Bitcoin block #981353 at 2026-12-23 21:57:06 UTC (block 0000000000000000000185df2732cf34f70d4a450a33853aafac972bc1ef0960).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
